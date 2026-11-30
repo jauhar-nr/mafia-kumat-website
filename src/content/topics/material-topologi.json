@@ -1,0 +1,14 @@
+{
+  "title": "Material Topologi",
+  "slug": "material-topologi",
+  "track": "Kuantum Material",
+  "order": 1,
+  "coverImage": "/media/MAFIA KUMAT-14.png",
+  "description": "Pada kursus ini akan dipelajari mengenai efek-efek topologi pada material.",
+  "authors": [
+    "Yovan Fabiano Maitlen"
+  ],
+  "references": [
+    "Bernevig, B. A., & Hughes, T. L. (2013). Topological insulators and topological superconductors. Princeton University Press."
+  ]
+}
