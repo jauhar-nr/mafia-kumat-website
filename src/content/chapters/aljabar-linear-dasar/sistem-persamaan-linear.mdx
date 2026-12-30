@@ -1,0 +1,218 @@
+---
+topic: aljabar-linear-dasar
+chapterNumber: 2
+title: Sistem Persamaan Linear
+slug: 02-sistem-persamaan-linear
+description: Pada bab ini dibahas cara menuliskan sistem persamaan linear ke bentuk matriks diperbesar, menyelesaikannya dengan Operasi Baris Elementer (OBE) dan eliminasi Gauss, serta mengenali tiga jenis solusi SPL melalui perhitungan titik potong garis. Penerapannya langsung dicontohkan pada mode fonon akustik kisi 1D dan kesetimbangan atom terikat pegas.
+---
+
+## 1. Dari SPL ke Bentuk Matriks
+
+Pada dasarnya, **sistem persamaan linear (SPL)** dalam aljabar linear adalah eliminasi yang sudah dikenal sejak sekolah menengah, hanya dituliskan secara lebih ringkas menggunakan matriks.
+
+Sebuah persamaan disebut **linear** apabila setiap variabelnya hanya berpangkat satu dan tidak saling dikalikan (contoh linear: $x + 2y = 5$; contoh bukan linear: $x^2 + y = 5$ atau $xy = 3$).
+
+Perhatikan SPL dua variabel berikut:
+
+$$
+\begin{cases}
+x + 2y = 5 \\
+2x + 3y = 8
+\end{cases}
+$$
+
+Dengan aturan perkalian baris $\times$ kolom dari Bab 1, sistem ini dapat ditulis dalam bentuk **perkalian matriks** $Ax = b$:
+
+$$
+\begin{pmatrix} 1 & 2 \\ 2 & 3 \end{pmatrix}
+\begin{pmatrix} x \\ y \end{pmatrix}
+= \begin{pmatrix} 5 \\ 8 \end{pmatrix}
+$$
+
+Agar praktis dihitung tanpa menulis ulang nama variabel di setiap langkah, koefisien dan ruas kanan digabung ke dalam **matriks diperbesar** (*augmented matrix*):
+
+$$
+\left(\begin{array}{cc|c}
+1 & 2 & 5 \\
+2 & 3 & 8
+\end{array}\right)
+$$
+
+> **Catatan:** Pastikan urutan kolom variabel selalu sejajar dari baris ke baris. Jika ada variabel yang tidak muncul pada suatu persamaan (misalnya $x - 2z = 1$), koefisiennya tetap wajib ditulis sebagai $0$ sehingga barisnya menjadi $(1 \;\; 0 \;\; -2 \mid 1)$.
+
+---
+
+## 2. Operasi Baris Elementer (OBE) dan Eliminasi Gauss
+
+### 2.1 Tiga Aturan OBE
+
+Ada tiga operasi yang boleh dilakukan pada baris matriks diperbesar tanpa mengubah himpunan solusi SPL:
+
+1. **Menukar dua baris:** $B_i \leftrightarrow B_j$ (sama dengan menukar urutan persamaan).
+2. **Mengalikan satu baris dengan bilangan tak nol:** $k B_i \to B_i$, dengan $k \neq 0$.
+3. **Menambahkan kelipatan satu baris ke baris lain:** $B_i + k B_j \to B_i$ (sama dengan langkah eliminasi biasa).
+
+### 2.2 Eliminasi Gauss
+
+Target **eliminasi Gauss** adalah mengubah seluruh entri **di bawah diagonal utama** menjadi $0$ (bentuk segitiga atas / eselon baris), lalu mencari nilai variabel dari baris paling bawah ke atas (*substitusi balik*).
+
+**Contoh 1 (SPL $2 \times 2$):**
+
+Selesaikan $\left(\begin{array}{cc|c} 1 & 2 & 5 \\ 2 & 3 & 8 \end{array}\right)$.
+
+Lakukan $B_2 \leftarrow B_2 - 2B_1$ agar angka $2$ di kiri bawah menjadi $0$:
+
+$$
+\left(\begin{array}{cc|c}
+1 & 2 & 5 \\
+2 & 3 & 8
+\end{array}\right)
+\xrightarrow{B_2 - 2B_1}
+\left(\begin{array}{cc|c}
+1 & 2 & 5 \\
+0 & -1 & -2
+\end{array}\right)
+$$
+
+Baca kembali sebagai persamaan:
+
+- Baris 2: $-y = -2 \implies y = 2$.
+- Baris 1: $x + 2(2) = 5 \implies x = 1$.
+
+*(Catatan: jika eliminasi dilanjutkan sampai sisi kiri menjadi matriks identitas $I_2$, hasilnya adalah $\left(\begin{array}{cc|c} 1 & 0 & 1 \\ 0 & 1 & 2 \end{array}\right)$ dan solusi langsung terbaca tanpa substitusi balik. Cara lanjutan ini disebut **eliminasi Gauss-Jordan**.)*
+
+**Contoh 2 (SPL $3 \times 3$):**
+
+$$
+\begin{cases}
+x + y + z = 2 \\
+2x + 3y + z = 7 \\
+x - y + 2z = -3
+\end{cases}
+$$
+
+Tuliskan matriks diperbesarnya, lalu nol-kan kolom pertama dan kedua di bawah diagonal:
+
+$$
+\left(\begin{array}{ccc|c}
+1 & 1 & 1 & 2 \\
+2 & 3 & 1 & 7 \\
+1 & -1 & 2 & -3
+\end{array}\right)
+\xrightarrow[\substack{B_3 - B_1}]{B_2 - 2B_1}
+\left(\begin{array}{ccc|c}
+1 & 1 & 1 & 2 \\
+0 & 1 & -1 & 3 \\
+0 & -2 & 1 & -5
+\end{array}\right)
+\xrightarrow{B_3 + 2B_2}
+\left(\begin{array}{ccc|c}
+1 & 1 & 1 & 2 \\
+0 & 1 & -1 & 3 \\
+0 & 0 & -1 & 1
+\end{array}\right)
+$$
+
+Substitusi balik dari baris terbawah:
+
+- $-z = 1 \implies z = -1$
+- $y - (-1) = 3 \implies y = 2$
+- $x + 2 + (-1) = 2 \implies x = 1$
+
+Jadi solusinya adalah $(x, y, z) = (1, 2, -1)$.
+
+> **Catatan:** Jangan pernah mengalikan sebuah baris dengan $0$ karena tindakan tersebut menghapus satu persamaan. Selain itu, setiap operasi baris wajib ikut mengenai kolom paling kanan (ruas kanan $b$).
+
+---
+
+## 3. Tiga Jenis Solusi SPL
+
+Secara geometris, setiap persamaan linear dua variabel membentuk sebuah **garis lurus** di bidang $xy$ (dan tiga variabel membentuk **bidang datar** di ruang 3D). Karena itu, **solusi SPL sebenarnya adalah titik potong** yang memenuhi seluruh persamaan secara bersamaan.
+
+Kita bisa membuktikannya langsung dengan mengubah setiap persamaan ke bentuk garis $y = mx + c$, lalu menyamakan $y_1 = y_2$ untuk membandingkan dengan hasil eliminasi Gauss:
+
+1. **Solusi tunggal:** untuk $\begin{cases} x + 2y = 5 \\ 2x + 3y = 8 \end{cases}$, baris akhir eliminasi adalah $(0 \;\; -1 \mid -2)$. Dalam bentuk garis:
+   $$
+   y_1 = -\frac{1}{2}x + \frac{5}{2}, \qquad y_2 = -\frac{2}{3}x + \frac{8}{3}
+   $$
+   Gradiennya berbeda ($-\frac{1}{2} \neq -\frac{2}{3}$). Samakan $y_1 = y_2$ lalu kalikan kedua ruas dengan $6$:
+   $$
+   -\frac{1}{2}x + \frac{5}{2} = -\frac{2}{3}x + \frac{8}{3} \implies -3x + 15 = -4x + 16 \implies x = 1
+   $$
+   Substitusi $x = 1$ memberi $y = -\frac{1}{2}(1) + \frac{5}{2} = 2$. Titik potongnya $(1, 2)$, sama persis dengan hasil eliminasi Gauss.
+
+2. **Tidak ada solusi (tak konsisten):** untuk $\begin{cases} x + 2y = 5 \\ x + 2y = 3 \end{cases}$, operasi $B_2 - B_1$ memberi baris kontradiksi $(0 \;\; 0 \mid -2)$ atau $0 = -2$. Dalam bentuk garis:
+   $$
+   y_1 = -\frac{1}{2}x + \frac{5}{2}, \qquad y_2 = -\frac{1}{2}x + \frac{3}{2}
+   $$
+   Menyamakan $y_1 = y_2$ menghasilkan $\frac{5}{2} = \frac{3}{2}$ (mustahil). Gradiennya sama ($-\frac{1}{2}$) dengan konstanta berbeda, sehingga kedua garis **sejajar** dan tidak memiliki titik potong.
+
+3. **Tak hingga banyak solusi:** untuk $\begin{cases} x + 2y = 5 \\ 2x + 4y = 10 \end{cases}$, operasi $B_2 - 2B_1$ memberi baris serba nol $(0 \;\; 0 \mid 0)$ atau $0 = 0$. Dalam bentuk garis, keduanya identik:
+   $$
+   y_1 = y_2 = -\frac{1}{2}x + \frac{5}{2}
+   $$
+   Kedua garis **berimpit**, sehingga setiap titik di sepanjang garis tersebut adalah titik potong sekaligus solusi. Ambil $y = t$, maka $x = 5 - 2t$ (contohnya $(5, 0)$, $(3, 1)$, dan $(1, 2)$).
+
+---
+
+## Latihan Soal
+
+### Soal 1 — Mengubah SPL ke Bentuk Matriks
+
+Tuliskan SPL berikut dalam bentuk $Ax = b$ dan matriks diperbesar:
+
+$$
+\begin{cases}
+2x - z = 4 \\
+x + 3y = 7 \\
+4y + 2z = -2
+\end{cases}
+$$
+
+### Soal 2 — Eliminasi Gauss 3×3
+
+Selesaikan SPL berikut menggunakan eliminasi Gauss dan substitusi balik:
+
+$$
+\begin{cases}
+x + y + z = 4 \\
+2x - y + z = 8 \\
+x + 2y - z = -3
+\end{cases}
+$$
+
+### Soal 3 — Mengenali Jenis Solusi
+
+Dengan eliminasi Gauss, tentukan apakah masing-masing SPL berikut memiliki solusi tunggal, tidak ada solusi, atau tak hingga banyak solusi:
+
+1. $\begin{cases} x - 2y = 3 \\ 2x - 4y = 1 \end{cases}$
+2. $\begin{cases} 3x + 6y = 9 \\ x + 2y = 3 \end{cases}$
+
+### Soal 4 — Aplikasi Fisika Material: Mode Fonon Akustik pada Kisi 1D
+
+Sebuah rantai periodik 3 atom identik terhubung pegas berkonstanta $k$. Pada batas gelombang panjang mode **fonon akustik** (frekuensi $\omega \to 0$), persamaan gerak tiap atom ($m\ddot{u}_j = k(u_{j+1} - 2u_j + u_{j-1}) = 0$ dengan syarat periodik $u_0 = u_3$ dan $u_4 = u_1$) menghasilkan sistem homogen:
+
+$$
+\begin{cases}
+2u_1 - u_2 - u_3 = 0 \\
+-u_1 + 2u_2 - u_3 = 0 \\
+-u_1 - u_2 + 2u_3 = 0
+\end{cases}
+$$
+
+1. Tuliskan sistem tersebut dalam bentuk matriks $Au = 0$ dan matriks diperbesarnya.
+2. Gunakan eliminasi Gauss untuk menunjukkan bahwa sistem memiliki tak hingga banyak solusi berbentuk $u_1 = u_2 = u_3 = t$.
+3. Jelaskan secara singkat makna fisis solusi tersebut bagi gerak ketiga atom dalam mode fonon akustik.
+
+### Soal 5 — Aplikasi Fisika Material: Kesetimbangan 2 Atom Terikat Pegas
+
+Dua atom bermassa sama dihubungkan secara seri oleh pegas identik ($k = 1$ N/m) di antara dua dinding tetap. Atom 1 diberi gaya luar $F_1 = 3$ nN searah sumbu-$x$ sedangkan $F_2 = 0$. Syarat kesetimbangan gaya ($\sum F = 0$) menghasilkan SPL untuk pergeseran $x_1$ dan $x_2$ (dalam satuan nm):
+
+$$
+\begin{cases}
+2x_1 - x_2 = 3 \\
+-x_1 + 2x_2 = 0
+\end{cases}
+$$
+
+Selesaikan SPL tersebut menggunakan eliminasi Gauss untuk menentukan pergeseran $x_1$ dan $x_2$.
