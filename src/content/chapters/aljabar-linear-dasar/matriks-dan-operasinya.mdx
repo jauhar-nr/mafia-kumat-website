@@ -6,6 +6,15 @@ slug: 01-matriks
 description: Pada bab ini akan dibahas definisi matriks, ordo, jenis-jenis matriks (termasuk matriks identitas), serta operasi dasar matriks mulai dari penjumlahan, pengurangan, perkalian matriks yang bersifat tidak komutatif, hingga pengkuadratan matriks dengan contoh aplikasi pada matriks spin Pauli dan efek Hall.
 ---
 
+\> Materi: Matriks dan Operasinya
+
+\>
+
+\> Referensi: Anton, H., & Rorres, C. (2014). Elementary Linear Algebra: Applications Version (11th ed.). Wiley.
+
+\>
+
+\> Penyusun: Yovan Fabiano Maitlen
 
 \## 1. Definisi Matriks
 
@@ -45,55 +54,53 @@ Beberapa jenis matriks dasar yang sering ditemui antara lain:
 
 1\. \*\*Matriks Baris:\*\* Matriks yang hanya memiliki satu baris (berordo $1 \times m$).
 
-   $$
+$$
 
-   \begin\{pmatrix\} 2 & -1 & 5 \end\{pmatrix\}
+\begin\{pmatrix\} 2 & -1 & 5 \end\{pmatrix\}
 
-   $$
+$$
 
 2\. \*\*Matriks Kolom:\*\* Matriks yang hanya memiliki satu kolom (berordo $n \times 1$).
 
-   $$
+$$
 
-   \begin\{pmatrix\} 3 \\\ 0 \\\ -4 \end\{pmatrix\}
+\begin\{pmatrix\} 3 \\\ 0 \\\ -4 \end\{pmatrix\}
 
-   $$
+$$
 
 3\. \*\*Matriks Persegi:\*\* Matriks yang memiliki jumlah baris sama dengan jumlah kolom ($n = m$).
 
-   $$
+$$
 
-   \begin\{pmatrix\} 1 & 2 \\\ 3 & 4 \end\{pmatrix\}
+\begin\{pmatrix\} 1 & 2 \\\ 3 & 4 \end\{pmatrix\}
 
-   $$
+$$
 
 4\. \*\*Matriks Nol ($O$):\*\* Matriks yang seluruh entrinya bernilai $0$.
 
-   $$
+$$
 
-   O = \begin\{pmatrix\} 0 & 0 \\\ 0 & 0 \end\{pmatrix\}
+O = \begin\{pmatrix\} 0 & 0 \\\ 0 & 0 \end\{pmatrix\}
 
-   $$
+$$
 
 5\. \*\*Matriks Diagonal:\*\* Matriks persegi yang seluruh entri di luar diagonal utamanya bernilai $0$.
 
-   $$
+$$
 
-   \begin\{pmatrix\} 5 & 0 \\\ 0 & -2 \end\{pmatrix\}
+\begin\{pmatrix\} 5 & 0 \\\ 0 & -2 \end\{pmatrix\}
 
-   $$
+$$
 
 6\. \*\*Matriks Identitas ($I$):\*\* Matriks persegi yang bernilai $1$ pada entri yang letak barisnya sama dengan letak kolomnya ($i = j$, atau diagonal utama), dan bernilai $0$ pada seluruh entri lainnya.
 
-   $$
+$$
 
-   I_2 = \begin\{pmatrix\} 1 & 0 \\\ 0 & 1 \end\{pmatrix\}, \qquad
+I_2 = \begin\{pmatrix\} 1 & 0 \\\ 0 & 1 \end\{pmatrix\}, \qquad I_3 = \begin\{pmatrix\} 1 & 0 & 0 \\\ 0 & 1 & 0 \\\ 0 & 0 & 1 \end\{pmatrix\}
 
-   I_3 = \begin\{pmatrix\} 1 & 0 & 0 \\\ 0 & 1 & 0 \\\ 0 & 0 & 1 \end\{pmatrix\}
+$$
 
-   $$
-
-   Matriks identitas memiliki peran yang serupa dengan \*\*angka $1$\*\* pada perkalian bilangan biasa (skalar).
+Matriks identitas memiliki peran yang serupa dengan \*\*angka $1$\*\* pada perkalian bilangan biasa (skalar).
 
 \---
 
@@ -111,9 +118,7 @@ Diberikan dua matriks berordo $2 \times 2$:
 
 $$
 
-A = \begin\{pmatrix\} 2 & 4 \\\ 1 & 3 \end\{pmatrix\}, \qquad
-
-B = \begin\{pmatrix\} 5 & 1 \\\ 2 & 6 \end\{pmatrix\}
+A = \begin\{pmatrix\} 2 & 4 \\\ 1 & 3 \end\{pmatrix\}, \qquad B = \begin\{pmatrix\} 5 & 1 \\\ 2 & 6 \end\{pmatrix\}
 
 $$
 
@@ -145,9 +150,7 @@ Diberikan dua matriks:
 
 $$
 
-A = \begin\{pmatrix\} 1 & 2 \\\ 3 & 4 \end\{pmatrix\}, \qquad
-
-B = \begin\{pmatrix\} 2 & 0 \\\ 1 & 3 \end\{pmatrix\}
+A = \begin\{pmatrix\} 1 & 2 \\\ 3 & 4 \end\{pmatrix\}, \qquad B = \begin\{pmatrix\} 2 & 0 \\\ 1 & 3 \end\{pmatrix\}
 
 $$
 
@@ -185,11 +188,7 @@ Sebagai bukti, mari kita balik urutan perkalian pada contoh di atas untuk menghi
 
 $$
 
-B \cdot A = \begin\{pmatrix\} 2 & 0 \\\ 1 & 3 \end\{pmatrix\} \begin\{pmatrix\} 1 & 2 \\\ 3 & 4 \end\{pmatrix\}
-
-= \begin\{pmatrix\} (2)(1) + (0)(3) & (2)(2) + (0)(4) \\\ (1)(1) + (3)(3) & (1)(2) + (3)(4) \end\{pmatrix\}
-
-= \begin\{pmatrix\} 2 & 4 \\\ 10 & 14 \end\{pmatrix\}
+B \cdot A = \begin\{pmatrix\} 2 & 0 \\\ 1 & 3 \end\{pmatrix\} \begin\{pmatrix\} 1 & 2 \\\ 3 & 4 \end\{pmatrix\} = \begin\{pmatrix\} (2)(1) + (0)(3) & (2)(2) + (0)(4) \\\ (1)(1) + (3)(3) & (1)(2) + (3)(4) \end\{pmatrix\} = \begin\{pmatrix\} 2 & 4 \\\ 10 & 14 \end\{pmatrix\}
 
 $$
 
@@ -213,33 +212,17 @@ A \cdot I = I \cdot A = A
 
 $$
 
-\> \*\*Perhatian! Mengapa hasilnya tetap matriks $A$ padahal matriks identitas mengandung angka $0$?\*\*
+\> \*\*Perhatian! Mengapa hasilnya tetap matriks $A$ padahal matriks identitas mengandung angka $0$?\*\* Kesalahan yang sangat sering terjadi adalah mengira perkalian matriks dilakukan \*\*entri per entri\*\* seperti penjumlahan (sehingga mengira angka $0$ pada $I$ akan membuat sebagian entri $A$ ikut menjadi $0$). Ingat kembali bahwa perkalian matriks dilakukan dengan aturan \*\*baris $\times$ kolom\*\*!
 
-\>
+Mari kita lihat pada matriks $2 \times 2$:
 
-\> Kesalahan yang sangat sering terjadi adalah mengira perkalian matriks dilakukan \*\*entri per entri\*\* seperti penjumlahan (sehingga mengira angka $0$ pada $I$ akan membuat sebagian entri $A$ ikut menjadi $0$).
+$$
 
-\>
+\begin\{pmatrix\} a & b \\\ c & d \end\{pmatrix\} \begin\{pmatrix\} 1 & 0 \\\ 0 & 1 \end\{pmatrix\} = \begin\{pmatrix\} a \cdot 1 + b \cdot 0 & a \cdot 0 + b \cdot 1 \\\ c \cdot 1 + d \cdot 0 & c \cdot 0 + d \cdot 1 \end\{pmatrix\} = \begin\{pmatrix\} a & b \\\ c & d \end\{pmatrix\}
 
-\> Ingat kembali bahwa perkalian matriks dilakukan dengan aturan \*\*baris $\times$ kolom\*\*! Mari kita lihat pada matriks $2 \times 2$:
+$$
 
-\>
-
-\> $$
-
-\> \begin\{pmatrix\} a & b \\\ c & d \end\{pmatrix\}
-
-\> \begin\{pmatrix\} 1 & 0 \\\ 0 & 1 \end\{pmatrix\}
-
-\> = \begin\{pmatrix\} a \cdot 1 + b \cdot 0 & a \cdot 0 + b \cdot 1 \\\ c \cdot 1 + d \cdot 0 & c \cdot 0 + d \cdot 1 \end\{pmatrix\}
-
-\> = \begin\{pmatrix\} a & b \\\ c & d \end\{pmatrix\}
-
-\> $$
-
-\>
-
-\> Karena setiap posisi merupakan hasil penjumlahan dari perkalian baris dan kolom, angka $1$ dan $0$ pada matriks identitas justru bertugas "memilih" kembali entri yang tepat tanpa menghilangkan entri lainnya.
+Karena setiap posisi merupakan hasil penjumlahan dari perkalian baris dan kolom, angka $1$ dan $0$ pada matriks identitas justru bertugas "memilih" kembali entri yang tepat tanpa menghilangkan entri lainnya.
 
 \#### Pengkuadratan (Perpangkatan) Matriks
 
@@ -253,31 +236,19 @@ $$
 
 Demikian pula untuk pangkat yang lebih tinggi, $A^3 = A \cdot A \cdot A$, dan seterusnya. Operasi perpangkatan hanya dapat dilakukan pada matriks persegi agar syarat jumlah kolom sama dengan jumlah baris selalu terpenuhi.
 
-\> \*\*Perhatian! $A^2$ BUKAN mengkuadratkan setiap entri!\*\*
+\> \*\*Perhatian! $A^2$ BUKAN mengkuadratkan setiap entri!\*\* Jangan pernah menghitung $A^2$ dengan mengkuadratkan masing-masing entrinya secara terpisah. Pengkuadratan matriks tetap mengikuti aturan perkalian \*\*baris $\times$ kolom\*\*.
 
-\>
+Sebagai contoh, untuk $A = \begin\{pmatrix\} 1 & 1 \\\ 2 & 3 \end\{pmatrix\}$:
 
-\> Jangan pernah menghitung $A^2$ dengan mengkuadratkan masing-masing entrinya secara terpisah. Pengkuadratan matriks tetap mengikuti aturan perkalian \*\*baris $\times$ kolom\*\*.
+\- \*\*Salah:\*\* $\begin\{pmatrix\} 1^2 & 1^2 \\\ 2^2 & 3^2 \end\{pmatrix\} = \begin\{pmatrix\} 1 & 1 \\\ 4 & 9 \end\{pmatrix\}$
 
-\>
+\- \*\*Benar:\*\*
 
-\> Sebagai contoh, untuk $A = \begin\{pmatrix\} 1 & 1 \\\ 2 & 3 \end\{pmatrix\}$:
+$$
 
-\>
+A^2 = A \cdot A = \begin\{pmatrix\} 1 & 1 \\\ 2 & 3 \end\{pmatrix\} \begin\{pmatrix\} 1 & 1 \\\ 2 & 3 \end\{pmatrix\} = \begin\{pmatrix\} (1)(1) + (1)(2) & (1)(1) + (1)(3) \\\ (2)(1) + (3)(2) & (2)(1) + (3)(3) \end\{pmatrix\} = \begin\{pmatrix\} 3 & 4 \\\ 8 & 11 \end\{pmatrix\}
 
-\> - \*\*Salah:\*\* $\begin\{pmatrix\} 1^2 & 1^2 \\\ 2^2 & 3^2 \end\{pmatrix\} = \begin\{pmatrix\} 1 & 1 \\\ 4 & 9 \end\{pmatrix\}$
-
-\> - \*\*Benar:\*\*
-
-\>   $$
-
-\>   A^2 = A \cdot A = \begin\{pmatrix\} 1 & 1 \\\ 2 & 3 \end\{pmatrix\} \begin\{pmatrix\} 1 & 1 \\\ 2 & 3 \end\{pmatrix\}
-
-\>   = \begin\{pmatrix\} (1)(1) + (1)(2) & (1)(1) + (1)(3) \\\ (2)(1) + (3)(2) & (2)(1) + (3)(3) \end\{pmatrix\}
-
-\>   = \begin\{pmatrix\} 3 & 4 \\\ 8 & 11 \end\{pmatrix\}
-
-\>   $$
+$$
 
 \---
 
@@ -289,11 +260,7 @@ Diberikan tiga buah matriks:
 
 $$
 
-P = \begin\{pmatrix\} 3 & -1 & 2 \\\ 0 & 4 & 5 \end\{pmatrix\}, \qquad
-
-Q = \begin\{pmatrix\} 1 & 2 & -3 \\\ 4 & -1 & 0 \end\{pmatrix\}, \qquad
-
-R = \begin\{pmatrix\} 2 & 1 \\\ -1 & 3 \end\{pmatrix\}
+P = \begin\{pmatrix\} 3 & -1 & 2 \\\ 0 & 4 & 5 \end\{pmatrix\}, \qquad Q = \begin\{pmatrix\} 1 & 2 & -3 \\\ 4 & -1 & 0 \end\{pmatrix\}, \qquad R = \begin\{pmatrix\} 2 & 1 \\\ -1 & 3 \end\{pmatrix\}
 
 $$
 
@@ -309,9 +276,7 @@ Diberikan dua buah matriks:
 
 $$
 
-M = \begin\{pmatrix\} 1 & 0 & 2 \\\ -1 & 3 & 1 \end\{pmatrix\}, \qquad
-
-N = \begin\{pmatrix\} 3 & 1 \\\ 2 & 1 \\\ 1 & 0 \end\{pmatrix\}
+M = \begin\{pmatrix\} 1 & 0 & 2 \\\ -1 & 3 & 1 \end\{pmatrix\}, \qquad N = \begin\{pmatrix\} 3 & 1 \\\ 2 & 1 \\\ 1 & 0 \end\{pmatrix\}
 
 $$
 
@@ -327,9 +292,7 @@ Dalam fisika kuantum, terdapat matriks penting bernama \*\*matriks spin Pauli\*\
 
 $$
 
-\sigma_x = \begin\{pmatrix\} 0 & 1 \\\ 1 & 0 \end\{pmatrix\}, \qquad
-
-\sigma_z = \begin\{pmatrix\} 1 & 0 \\\ 0 & -1 \end\{pmatrix\}
+\sigma_x = \begin\{pmatrix\} 0 & 1 \\\ 1 & 0 \end\{pmatrix\}, \qquad \sigma_z = \begin\{pmatrix\} 1 & 0 \\\ 0 & -1 \end\{pmatrix\}
 
 $$
 
@@ -349,9 +312,7 @@ Diberikan dua matriks yang seluruh entrinya bukan nol:
 
 $$
 
-A = \begin\{pmatrix\} 1 & 1 \\\ 1 & 1 \end\{pmatrix\}, \qquad
-
-B = \begin\{pmatrix\} 1 & -1 \\\ -1 & 1 \end\{pmatrix\}
+A = \begin\{pmatrix\} 1 & 1 \\\ 1 & 1 \end\{pmatrix\}, \qquad B = \begin\{pmatrix\} 1 & -1 \\\ -1 & 1 \end\{pmatrix\}
 
 $$
 
@@ -359,20 +320,16 @@ Hitunglah $A \cdot B$. Pada bilangan biasa, jika $a \cdot b = 0$, maka salah sat
 
 \### Soal 5 — Aplikasi Fisika: Mencari Entri yang Hilang pada Efek Hall
 
-Pada \*\*efek Hall\*\* di sebuah bahan konduktor 2 dimensi yang berada di dalam medan magnet tegak lurus bidang, hubungan antara medan listrik $\mathbf\{E\}$ dan rapat arus listrik $\mathbf\{J\}$ dapat dituliskan dalam bentuk perkalian matriks:
+Pada \*\*efek Hall\*\* di sebuah bahan konduktor 2 dimensi yang berada di dalam medan magnet tegak lurus bidang, hubungan antara medan listrik $E$ dan rapat arus listrik $J$ dapat dituliskan dalam bentuk perkalian matriks:
 
 $$
 
-\begin\{pmatrix\} E_x \\\ E_y \end\{pmatrix\}
-
-= \begin\{pmatrix\} \rho\_\{xx\} & \rho\_\{xy\} \\\ -\rho\_\{xy\} & \rho\_\{xx\} \end\{pmatrix\}
-
-\begin\{pmatrix\} J_x \\\ J_y \end\{pmatrix\}
+\begin\{pmatrix\} E_x \\\ E_y \end\{pmatrix\} = \begin\{pmatrix\} \rho\_\{xx\} & \rho\_\{xy\} \\\ -\rho\_\{xy\} & \rho\_\{xx\} \end\{pmatrix\} \begin\{pmatrix\} J_x \\\ J_y \end\{pmatrix\}
 
 $$
 
-dengan $\rho\_\{xx\}$ adalah \*\*resistivitas longitudinal\*\* dan $\rho\_\{xy\}$ adalah \*\*resistivitas Hall\*\* (keduanya dalam satuan $\Omega\cdot\text\{m\}$).
+dengan $\rho\_\{xx\}$ adalah \*\*resistivitas longitudinal\*\* dan $\rho\_\{xy\}$ adalah \*\*resistivitas Hall\*\* (keduanya dalam satuan Ω·m).
 
-1\. Dalam suatu pengukuran, arus listrik hanya dialirkan searah sumbu-$x$ sebesar $\begin\{pmatrix\} J_x \\\ J_y \end\{pmatrix\} = \begin\{pmatrix\} 5 \\\ 0 \end\{pmatrix\}\ \text\{A/m\}^2$, dan terukur medan listrik $\begin\{pmatrix\} E_x \\\ E_y \end\{pmatrix\} = \begin\{pmatrix\} 10 \\\ -15 \end\{pmatrix\}\ \text\{V/m\}$. Tentukan nilai entri yang hilang, yaitu $\rho\_\{xx\}$ dan $\rho\_\{xy\}$!
+1\. Dalam suatu pengukuran, arus listrik hanya dialirkan searah sumbu-$x$ sebesar $\begin\{pmatrix\} J_x \\\ J_y \end\{pmatrix\} = \begin\{pmatrix\} 5 \\\ 0 \end\{pmatrix\}$ A/m², dan terukur medan listrik $\begin\{pmatrix\} E_x \\\ E_y \end\{pmatrix\} = \begin\{pmatrix\} 10 \\\ -15 \end\{pmatrix\}$ V/m. Tentukan nilai entri yang hilang, yaitu $\rho\_\{xx\}$ dan $\rho\_\{xy\}$!
 
-2\. Dengan menggunakan matriks resistivitas $\boldsymbol\{\rho\}$ yang sudah lengkap dari poin (1), hitunglah medan listrik $\begin\{pmatrix\} E_x \\\ E_y \end\{pmatrix\}$ yang muncul apabila sekarang arus dialirkan dengan rapat arus $\begin\{pmatrix\} J_x \\\ J_y \end\{pmatrix\} = \begin\{pmatrix\} 2 \\\ 1 \end\{pmatrix\}\ \text\{A/m\}^2$.
+2\. Dengan menggunakan matriks resistivitas $\rho$ yang sudah lengkap dari poin (1), hitunglah medan listrik $\begin\{pmatrix\} E_x \\\ E_y \end\{pmatrix\}$ yang muncul apabila sekarang arus dialirkan dengan rapat arus $\begin\{pmatrix\} J_x \\\ J_y \end\{pmatrix\} = \begin\{pmatrix\} 2 \\\ 1 \end\{pmatrix\}$ A/m².
