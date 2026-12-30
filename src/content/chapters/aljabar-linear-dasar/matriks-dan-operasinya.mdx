@@ -1,0 +1,378 @@
+---
+topic: aljabar-linear-dasar
+chapterNumber: 1
+title: Matriks dan Operasinya
+slug: 01-matriks
+description: Pada bab ini akan dibahas definisi matriks, ordo, jenis-jenis matriks (termasuk matriks identitas), serta operasi dasar matriks mulai dari penjumlahan, pengurangan, perkalian matriks yang bersifat tidak komutatif, hingga pengkuadratan matriks dengan contoh aplikasi pada matriks spin Pauli dan efek Hall.
+---
+
+
+\## 1. Definisi Matriks
+
+\*\*Matriks\*\* adalah susunan bilangan, simbol, atau ekspresi matematika yang ditata secara horizontal (baris), vertikal (kolom), maupun keduanya, dan diapit oleh tanda kurung.
+
+Sebagai contoh, berikut adalah sebuah matriks $A$ berukuran $2 \times 2$:
+
+$$
+
+A = \begin\{pmatrix\} a & b \\\ c & d \end\{pmatrix\}
+
+$$
+
+Setiap anggota di dalam tanda kurung ($a, b, c, d$) disebut sebagai \*\*entri\*\* atau \*\*elemen\*\* matriks. Secara umum, letak setiap entri dituliskan dengan notasi $a\_\{ij\}$, yang berarti entri pada \*\*baris ke-$i$\*\* dan \*\*kolom ke-$j$\*\*.
+
+\### 1.1 Ordo Matriks
+
+\*\*Ordo matriks\*\* menyatakan ukuran dari suatu matriks. Ordo dituliskan dengan notasi:
+
+$$
+
+n \times m
+
+$$
+
+dengan $n$ menyatakan \*\*jumlah baris\*\* dan $m$ menyatakan \*\*jumlah kolom\*\* (dibaca: \*baris $\times$ kolom\*).
+
+\*\*Contoh:\*\*
+
+\- Matriks $A = \begin\{pmatrix\} a & b \\\ c & d \end\{pmatrix\}$ memiliki $2$ baris dan $2$ kolom, sehingga berordo $2 \times 2$.
+
+\- Matriks $B = \begin\{pmatrix\} 1 & 4 & 7 \\\ 2 & 5 & 8 \end\{pmatrix\}$ memiliki $2$ baris dan $3$ kolom, sehingga berordo $2 \times 3$.
+
+\### 1.2 Jenis-Jenis Matriks
+
+Beberapa jenis matriks dasar yang sering ditemui antara lain:
+
+1\. \*\*Matriks Baris:\*\* Matriks yang hanya memiliki satu baris (berordo $1 \times m$).
+
+   $$
+
+   \begin\{pmatrix\} 2 & -1 & 5 \end\{pmatrix\}
+
+   $$
+
+2\. \*\*Matriks Kolom:\*\* Matriks yang hanya memiliki satu kolom (berordo $n \times 1$).
+
+   $$
+
+   \begin\{pmatrix\} 3 \\\ 0 \\\ -4 \end\{pmatrix\}
+
+   $$
+
+3\. \*\*Matriks Persegi:\*\* Matriks yang memiliki jumlah baris sama dengan jumlah kolom ($n = m$).
+
+   $$
+
+   \begin\{pmatrix\} 1 & 2 \\\ 3 & 4 \end\{pmatrix\}
+
+   $$
+
+4\. \*\*Matriks Nol ($O$):\*\* Matriks yang seluruh entrinya bernilai $0$.
+
+   $$
+
+   O = \begin\{pmatrix\} 0 & 0 \\\ 0 & 0 \end\{pmatrix\}
+
+   $$
+
+5\. \*\*Matriks Diagonal:\*\* Matriks persegi yang seluruh entri di luar diagonal utamanya bernilai $0$.
+
+   $$
+
+   \begin\{pmatrix\} 5 & 0 \\\ 0 & -2 \end\{pmatrix\}
+
+   $$
+
+6\. \*\*Matriks Identitas ($I$):\*\* Matriks persegi yang bernilai $1$ pada entri yang letak barisnya sama dengan letak kolomnya ($i = j$, atau diagonal utama), dan bernilai $0$ pada seluruh entri lainnya.
+
+   $$
+
+   I_2 = \begin\{pmatrix\} 1 & 0 \\\ 0 & 1 \end\{pmatrix\}, \qquad
+
+   I_3 = \begin\{pmatrix\} 1 & 0 & 0 \\\ 0 & 1 & 0 \\\ 0 & 0 & 1 \end\{pmatrix\}
+
+   $$
+
+   Matriks identitas memiliki peran yang serupa dengan \*\*angka $1$\*\* pada perkalian bilangan biasa (skalar).
+
+\---
+
+\## 2. Operasi Matriks
+
+Matriks dapat dikenai berbagai operasi, mulai dari \*\*penjumlahan\*\*, \*\*pengurangan\*\*, \*\*perkalian\*\*, hingga operasi khusus matriks (seperti determinan dan invers yang akan dibahas pada Bab 3).
+
+\### 2.1 Penjumlahan dan Pengurangan Matriks
+
+Penjumlahan dan pengurangan hanya dapat dilakukan pada matriks yang memiliki \*\*ordo yang sama\*\*. Caranya adalah dengan menjumlahkan atau mengurangkan entri-entri yang bersesuaian (berada di posisi baris dan kolom yang sama).
+
+\*\*Contoh:\*\*
+
+Diberikan dua matriks berordo $2 \times 2$:
+
+$$
+
+A = \begin\{pmatrix\} 2 & 4 \\\ 1 & 3 \end\{pmatrix\}, \qquad
+
+B = \begin\{pmatrix\} 5 & 1 \\\ 2 & 6 \end\{pmatrix\}
+
+$$
+
+Tentukan $A + B$ dan $A - B$.
+
+\*\*Penyelesaian:\*\*
+
+$$
+
+A + B = \begin\{pmatrix\} 2 + 5 & 4 + 1 \\\ 1 + 2 & 3 + 6 \end\{pmatrix\} = \begin\{pmatrix\} 7 & 5 \\\ 3 & 9 \end\{pmatrix\}
+
+$$
+
+$$
+
+A - B = \begin\{pmatrix\} 2 - 5 & 4 - 1 \\\ 1 - 2 & 3 - 6 \end\{pmatrix\} = \begin\{pmatrix\} -3 & 3 \\\ -1 & -3 \end\{pmatrix\}
+
+$$
+
+\### 2.2 Perkalian Matriks
+
+Perkalian antara dua matriks $A \cdot B$ hanya dapat dilakukan apabila \*\*jumlah kolom matriks pertama sama dengan jumlah baris matriks kedua\*\*. Jika $A$ berordo $m \times n$ dan $B$ berordo $n \times p$, maka hasil perkaliannya $A \cdot B$ berordo $m \times p$.
+
+Berbeda dengan penjumlahan, perkalian matriks dilakukan dengan aturan \*\*baris $\times$ kolom\*\*: setiap baris pada matriks pertama dikalikan dengan setiap kolom pada matriks kedua, lalu hasil kalinya dijumlahkan.
+
+\*\*Contoh:\*\*
+
+Diberikan dua matriks:
+
+$$
+
+A = \begin\{pmatrix\} 1 & 2 \\\ 3 & 4 \end\{pmatrix\}, \qquad
+
+B = \begin\{pmatrix\} 2 & 0 \\\ 1 & 3 \end\{pmatrix\}
+
+$$
+
+Tentukan hasil dari $A \cdot B$.
+
+\*\*Penyelesaian:\*\*
+
+\- Baris 1 $\times$ Kolom 1: $(1)(2) + (2)(1) = 2 + 2 = 4$
+
+\- Baris 1 $\times$ Kolom 2: $(1)(0) + (2)(3) = 0 + 6 = 6$
+
+\- Baris 2 $\times$ Kolom 1: $(3)(2) + (4)(1) = 6 + 4 = 10$
+
+\- Baris 2 $\times$ Kolom 2: $(3)(0) + (4)(3) = 0 + 12 = 12$
+
+Sehingga diperoleh:
+
+$$
+
+A \cdot B = \begin\{pmatrix\} (1)(2) + (2)(1) & (1)(0) + (2)(3) \\\ (3)(2) + (4)(1) & (3)(0) + (4)(3) \end\{pmatrix\} = \begin\{pmatrix\} 4 & 6 \\\ 10 & 12 \end\{pmatrix\}
+
+$$
+
+\#### Perkalian Matriks Tidak Bersifat Komutatif
+
+Hal yang sangat penting untuk diingat adalah bahwa \*\*perkalian matriks secara umum tidak bersifat komutatif\*\*, artinya urutan perkalian sangat berpengaruh:
+
+$$
+
+A \cdot B \neq B \cdot A
+
+$$
+
+Sebagai bukti, mari kita balik urutan perkalian pada contoh di atas untuk menghitung $B \cdot A$:
+
+$$
+
+B \cdot A = \begin\{pmatrix\} 2 & 0 \\\ 1 & 3 \end\{pmatrix\} \begin\{pmatrix\} 1 & 2 \\\ 3 & 4 \end\{pmatrix\}
+
+= \begin\{pmatrix\} (2)(1) + (0)(3) & (2)(2) + (0)(4) \\\ (1)(1) + (3)(3) & (1)(2) + (3)(4) \end\{pmatrix\}
+
+= \begin\{pmatrix\} 2 & 4 \\\ 10 & 14 \end\{pmatrix\}
+
+$$
+
+Terlihat jelas bahwa:
+
+$$
+
+A \cdot B = \begin\{pmatrix\} 4 & 6 \\\ 10 & 12 \end\{pmatrix\} \neq \begin\{pmatrix\} 2 & 4 \\\ 10 & 14 \end\{pmatrix\} = B \cdot A
+
+$$
+
+\> \*\*Catatan:\*\* Pada matriks yang bukan persegi, menukar urutan bahkan bisa membuat perkaliannya \*\*tidak terdefinisi\*\* (karena syarat jumlah kolom matriks pertama = jumlah baris matriks kedua tidak lagi terpenuhi).
+
+\#### Perkalian dengan Matriks Identitas
+
+Meskipun perkalian matriks secara umum tidak komutatif, terdapat pengecualian penting pada \*\*matriks identitas\*\*. Sebagaimana angka $1$ pada perkalian skalar ($x \cdot 1 = 1 \cdot x = x$), setiap matriks persegi $A$ yang dikalikan dengan matriks identitas $I$ (baik dari kiri maupun kanan) akan selalu menghasilkan \*\*matriks itu sendiri\*\*:
+
+$$
+
+A \cdot I = I \cdot A = A
+
+$$
+
+\> \*\*Perhatian! Mengapa hasilnya tetap matriks $A$ padahal matriks identitas mengandung angka $0$?\*\*
+
+\>
+
+\> Kesalahan yang sangat sering terjadi adalah mengira perkalian matriks dilakukan \*\*entri per entri\*\* seperti penjumlahan (sehingga mengira angka $0$ pada $I$ akan membuat sebagian entri $A$ ikut menjadi $0$).
+
+\>
+
+\> Ingat kembali bahwa perkalian matriks dilakukan dengan aturan \*\*baris $\times$ kolom\*\*! Mari kita lihat pada matriks $2 \times 2$:
+
+\>
+
+\> $$
+
+\> \begin\{pmatrix\} a & b \\\ c & d \end\{pmatrix\}
+
+\> \begin\{pmatrix\} 1 & 0 \\\ 0 & 1 \end\{pmatrix\}
+
+\> = \begin\{pmatrix\} a \cdot 1 + b \cdot 0 & a \cdot 0 + b \cdot 1 \\\ c \cdot 1 + d \cdot 0 & c \cdot 0 + d \cdot 1 \end\{pmatrix\}
+
+\> = \begin\{pmatrix\} a & b \\\ c & d \end\{pmatrix\}
+
+\> $$
+
+\>
+
+\> Karena setiap posisi merupakan hasil penjumlahan dari perkalian baris dan kolom, angka $1$ dan $0$ pada matriks identitas justru bertugas "memilih" kembali entri yang tepat tanpa menghilangkan entri lainnya.
+
+\#### Pengkuadratan (Perpangkatan) Matriks
+
+Untuk sebuah \*\*matriks persegi\*\* $A$, pengkuadratan matriks didefinisikan sebagai perkalian matriks $A$ dengan dirinya sendiri:
+
+$$
+
+A^2 = A \cdot A
+
+$$
+
+Demikian pula untuk pangkat yang lebih tinggi, $A^3 = A \cdot A \cdot A$, dan seterusnya. Operasi perpangkatan hanya dapat dilakukan pada matriks persegi agar syarat jumlah kolom sama dengan jumlah baris selalu terpenuhi.
+
+\> \*\*Perhatian! $A^2$ BUKAN mengkuadratkan setiap entri!\*\*
+
+\>
+
+\> Jangan pernah menghitung $A^2$ dengan mengkuadratkan masing-masing entrinya secara terpisah. Pengkuadratan matriks tetap mengikuti aturan perkalian \*\*baris $\times$ kolom\*\*.
+
+\>
+
+\> Sebagai contoh, untuk $A = \begin\{pmatrix\} 1 & 1 \\\ 2 & 3 \end\{pmatrix\}$:
+
+\>
+
+\> - \*\*Salah:\*\* $\begin\{pmatrix\} 1^2 & 1^2 \\\ 2^2 & 3^2 \end\{pmatrix\} = \begin\{pmatrix\} 1 & 1 \\\ 4 & 9 \end\{pmatrix\}$
+
+\> - \*\*Benar:\*\*
+
+\>   $$
+
+\>   A^2 = A \cdot A = \begin\{pmatrix\} 1 & 1 \\\ 2 & 3 \end\{pmatrix\} \begin\{pmatrix\} 1 & 1 \\\ 2 & 3 \end\{pmatrix\}
+
+\>   = \begin\{pmatrix\} (1)(1) + (1)(2) & (1)(1) + (1)(3) \\\ (2)(1) + (3)(2) & (2)(1) + (3)(3) \end\{pmatrix\}
+
+\>   = \begin\{pmatrix\} 3 & 4 \\\ 8 & 11 \end\{pmatrix\}
+
+\>   $$
+
+\---
+
+\## Latihan Soal
+
+\### Soal 1 — Ordo, Entri, dan Penjumlahan/Pengurangan
+
+Diberikan tiga buah matriks:
+
+$$
+
+P = \begin\{pmatrix\} 3 & -1 & 2 \\\ 0 & 4 & 5 \end\{pmatrix\}, \qquad
+
+Q = \begin\{pmatrix\} 1 & 2 & -3 \\\ 4 & -1 & 0 \end\{pmatrix\}, \qquad
+
+R = \begin\{pmatrix\} 2 & 1 \\\ -1 & 3 \end\{pmatrix\}
+
+$$
+
+1\. Tentukan ordo masing-masing matriks, lalu sebutkan nilai entri $p\_\{23\}$ dan $q\_\{12\}$.
+
+2\. Hitung $P + Q$ dan $P - Q$.
+
+3\. Jelaskan mengapa $P + R$ \*\*tidak dapat\*\* dihitung.
+
+\### Soal 2 — Syarat Perkalian Matriks Bukan Persegi
+
+Diberikan dua buah matriks:
+
+$$
+
+M = \begin\{pmatrix\} 1 & 0 & 2 \\\ -1 & 3 & 1 \end\{pmatrix\}, \qquad
+
+N = \begin\{pmatrix\} 3 & 1 \\\ 2 & 1 \\\ 1 & 0 \end\{pmatrix\}
+
+$$
+
+1\. Tentukan ordo dari hasil perkalian $M \cdot N$ dan $N \cdot M$ sebelum menghitungnya.
+
+2\. Hitung $M \cdot N$ dan $N \cdot M$.
+
+3\. Menggunakan matriks $R$ dari Soal 1 (berordo $2 \times 2$), mana yang dapat dikalikan: $R \cdot M$ atau $M \cdot R$? Jelaskan alasannya.
+
+\### Soal 3 — Matriks Spin Pauli (Identitas, Non-Komutatif, dan Pengkuadratan)
+
+Dalam fisika kuantum, terdapat matriks penting bernama \*\*matriks spin Pauli\*\*. Diberikan matriks spin Pauli $\sigma_x$ dan $\sigma_z$:
+
+$$
+
+\sigma_x = \begin\{pmatrix\} 0 & 1 \\\ 1 & 0 \end\{pmatrix\}, \qquad
+
+\sigma_z = \begin\{pmatrix\} 1 & 0 \\\ 0 & -1 \end\{pmatrix\}
+
+$$
+
+Dengan menggunakan matriks identitas $I = \begin\{pmatrix\} 1 & 0 \\\ 0 & 1 \end\{pmatrix\}$:
+
+1\. Buktikan bahwa $\sigma_x \cdot I = I \cdot \sigma_x = \sigma_x$ dan $\sigma_z \cdot I = I \cdot \sigma_z = \sigma_z$.
+
+2\. Hitung $\sigma_x \cdot \sigma_z$ dan $\sigma_z \cdot \sigma_x$, lalu tunjukkan bahwa keduanya tidak komutatif ($\sigma_x \cdot \sigma_z \neq \sigma_z \cdot \sigma_x$).
+
+3\. Hitung $\sigma_x^2$ dan $\sigma_z^2$. Tunjukkan bahwa hasil kuadrat masing-masing matriks tersebut adalah matriks identitas $I$.
+
+4\. Hitung $\sigma_x \cdot \sigma_z + \sigma_z \cdot \sigma_x$.
+
+\### Soal 4 — Perkalian Dua Matriks Bukan Nol
+
+Diberikan dua matriks yang seluruh entrinya bukan nol:
+
+$$
+
+A = \begin\{pmatrix\} 1 & 1 \\\ 1 & 1 \end\{pmatrix\}, \qquad
+
+B = \begin\{pmatrix\} 1 & -1 \\\ -1 & 1 \end\{pmatrix\}
+
+$$
+
+Hitunglah $A \cdot B$. Pada bilangan biasa, jika $a \cdot b = 0$, maka salah satunya pasti $0$. Berdasarkan hasilmu, apakah aturan tersebut berlaku pada perkalian matriks?
+
+\### Soal 5 — Aplikasi Fisika: Mencari Entri yang Hilang pada Efek Hall
+
+Pada \*\*efek Hall\*\* di sebuah bahan konduktor 2 dimensi yang berada di dalam medan magnet tegak lurus bidang, hubungan antara medan listrik $\mathbf\{E\}$ dan rapat arus listrik $\mathbf\{J\}$ dapat dituliskan dalam bentuk perkalian matriks:
+
+$$
+
+\begin\{pmatrix\} E_x \\\ E_y \end\{pmatrix\}
+
+= \begin\{pmatrix\} \rho\_\{xx\} & \rho\_\{xy\} \\\ -\rho\_\{xy\} & \rho\_\{xx\} \end\{pmatrix\}
+
+\begin\{pmatrix\} J_x \\\ J_y \end\{pmatrix\}
+
+$$
+
+dengan $\rho\_\{xx\}$ adalah \*\*resistivitas longitudinal\*\* dan $\rho\_\{xy\}$ adalah \*\*resistivitas Hall\*\* (keduanya dalam satuan $\Omega\cdot\text\{m\}$).
+
+1\. Dalam suatu pengukuran, arus listrik hanya dialirkan searah sumbu-$x$ sebesar $\begin\{pmatrix\} J_x \\\ J_y \end\{pmatrix\} = \begin\{pmatrix\} 5 \\\ 0 \end\{pmatrix\}\ \text\{A/m\}^2$, dan terukur medan listrik $\begin\{pmatrix\} E_x \\\ E_y \end\{pmatrix\} = \begin\{pmatrix\} 10 \\\ -15 \end\{pmatrix\}\ \text\{V/m\}$. Tentukan nilai entri yang hilang, yaitu $\rho\_\{xx\}$ dan $\rho\_\{xy\}$!
+
+2\. Dengan menggunakan matriks resistivitas $\boldsymbol\{\rho\}$ yang sudah lengkap dari poin (1), hitunglah medan listrik $\begin\{pmatrix\} E_x \\\ E_y \end\{pmatrix\}$ yang muncul apabila sekarang arus dialirkan dengan rapat arus $\begin\{pmatrix\} J_x \\\ J_y \end\{pmatrix\} = \begin\{pmatrix\} 2 \\\ 1 \end\{pmatrix\}\ \text\{A/m\}^2$.
