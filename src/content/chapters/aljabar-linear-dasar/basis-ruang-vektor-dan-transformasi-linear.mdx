@@ -1,0 +1,185 @@
+---
+topic: aljabar-linear-dasar
+chapterNumber: 5
+title: Basis, Ruang Vektor, dan Transformasi Linear
+slug: 05-transformasi-linear
+description: Pada bab ini dibahas kombinasi linear, kebebasan linear, basis ortonormal melalui proses Gram-Schmidt, serta cara matriks merepresentasikan transformasi linear seperti rotasi, refleksi, dan geser. Pembahasan juga mencakup matriks ortogonal, perubahan koordinat, simetri rotasi kristal heksagonal grafena, dan invariansi matriks resistivitas efek Hall.
+---
+
+## 1. Kebebasan Linear, Basis, dan Ortogonalisasi Gram-Schmidt
+
+Suatu vektor $w$ disebut **kombinasi linear** dari vektor-vektor $v_1, v_2, \dots, v_k$ jika dapat ditulis sebagai:
+
+$$w = c_1 v_1 + c_2 v_2 + \dots + c_k v_k$$
+
+untuk suatu skalar $c_1, c_2, \dots, c_k$. Himpunan semua kombinasi linear yang mungkin dibentuk disebut **rentang (*span*)**.
+
+Kumpulan vektor tersebut disebut **bebas linear** apabila tidak ada satu pun vektor yang dapat dinyatakan sebagai kombinasi linear dari vektor lainnya. Dengan kata lain, persamaan $c_1 v_1 + c_2 v_2 + \dots + c_k v_k = 0$ hanya memiliki solusi nol ($c_1 = c_2 = \dots = c_k = 0$).
+
+Khusus untuk $n$ buah vektor di ruang $\mathbb{R}^n$ (misalnya 2 vektor di 2D atau 3 vektor di 3D), syarat kebebasan linear langsung diuji melalui determinan (Bab 3): susun vektor-vektor tersebut sebagai kolom matriks $A$, maka mereka bebas linear jika dan hanya jika $\det(A) \neq 0$.
+
+### 1.1 Basis dan Dimensi
+
+Sekumpulan vektor disebut **basis** bagi suatu ruang jika memenuhi dua syarat sekaligus: bebas linear dan merentang seluruh ruang tersebut. Jumlah vektor dalam satu basis menentukan **dimensi** ruang.
+
+Basis tidak harus saling tegak lurus. Misalnya, dua vektor kisi heksagonal grafena yang membentuk sudut $60^\circ$ tetap merupakan basis sah di $\mathbb{R}^2$. Namun, perhitungan fisika jauh lebih ringkas bila menggunakan **basis ortonormal**, yaitu basis yang seluruh vektornya saling tegak lurus ($e_i \cdot e_j = 0$ untuk $i \neq j$) dan berpanjang satu ($\Vert{}e_i\Vert{} = 1$).
+
+### 1.2 Proses Gram-Schmidt
+
+Untuk mengubah dua vektor bebas linear $v_1, v_2$ menjadi basis ortonormal $e_1, e_2$, gunakan proyeksi vektor dari Bab 4:
+
+1. Normalisasi vektor pertama:
+
+$$e_1 = \frac{v_1}{\Vert{}v_1\Vert{}}$$
+
+2. Buang komponen $v_2$ yang sejajar dengan $e_1$:
+
+$$u_2 = v_2 - (v_2 \cdot e_1)e_1$$
+
+3. Normalisasi vektor sisa $u_2$:
+
+$$e_2 = \frac{u_2}{\Vert{}u_2\Vert{}}$$
+
+Untuk vektor ketiga $v_3$ di ruang 3D, lanjutkan dengan membuang proyeksinya pada $e_1$ dan $e_2$, yakni $u_3 = v_3 - (v_3 \cdot e_1)e_1 - (v_3 \cdot e_2)e_2$, lalu bagi dengan $\Vert{}u_3\Vert{}$.
+
+**Contoh 5.1.** Ubah pasangan vektor $v_1 = (3, 4)^T$ dan $v_2 = (-1, 2)^T$ menjadi basis ortonormal di $\mathbb{R}^2$.
+
+Uji determinan terlebih dahulu: $\det\begin{pmatrix} 3 & -1 \\ 4 & 2 \end{pmatrix} = 6 - (-4) = 10 \neq 0$, sehingga keduanya bebas linear. Dengan $\Vert{}v_1\Vert{} = 5$:
+
+$$e_1 = \frac{1}{5}\begin{pmatrix} 3 \\ 4 \end{pmatrix} = \begin{pmatrix} 3/5 \\ 4/5 \end{pmatrix}$$
+
+Hitung $v_2 \cdot e_1 = (-1)(3/5) + (2)(4/5) = 1$, sehingga:
+
+$$u_2 = \begin{pmatrix} -1 \\ 2 \end{pmatrix} - 1\begin{pmatrix} 3/5 \\ 4/5 \end{pmatrix} = \begin{pmatrix} -8/5 \\ 6/5 \end{pmatrix}$$
+
+Karena $\Vert{}u_2\Vert{} = \sqrt{64/25 + 36/25} = 2$, diperoleh $e_2 = \frac{u_2}{2} = \begin{pmatrix} -4/5 \\ 3/5 \end{pmatrix}$. Keduanya memenuhi $e_1 \cdot e_2 = 0$ dan $\Vert{}e_1\Vert{} = \Vert{}e_2\Vert{} = 1$.
+
+> **Catatan:** Hasil kali titik $u \cdot v = u^T v$ di ruang Euclidean adalah contoh paling sederhana dari konsep umum **hasil kali dalam (*inner product*)**, ditulis $\langle u, v \rangle$. Saat kelak bekerja dengan vektor kompleks pada mekanika kuantum, rumus ini diperluas menjadi $u^\dagger v$ (atau notasi bra-ket $\langle u \mid v \rangle$), sementara seluruh logika panjang, ortogonalitas, dan Gram-Schmidt tetap bekerja sama persis.
+
+---
+
+## 2. Transformasi Linear dan Representasi Matriks
+
+Suatu pemetaan $T$ yang memetakan vektor masukan ke vektor keluaran disebut **transformasi linear** apabila memenuhi sifat superposisi untuk semua vektor $u, v$ dan skalar $\alpha, \beta$:
+
+$$T(\alpha u + \beta v) = \alpha T(u) + \beta T(v)$$
+
+Konsekuensi langsungnya adalah $T(0) = 0$. Oleh karena itu, pergeseran (translasi) $T(x) = x + c$ dengan $c \neq 0$ **bukan** transformasi linear karena memindahkan titik asal ($T(0) = c \neq 0$).
+
+### 2.1 Membaca Matriks dari Bayangan Basis
+
+Setiap transformasi linear $T$ di $\mathbb{R}^2$ atau $\mathbb{R}^3$ dapat ditulis sebagai perkalian matriks $T(x) = Ax$. Kolom-kolom matriks $A$ diperoleh langsung dari bayangan vektor basis standar:
+
+$$A = \begin{pmatrix} T(\hat{i}) & T(\hat{j}) \end{pmatrix}$$
+
+Jika transformasi $A$ dilakukan terlebih dahulu lalu dilanjutkan oleh $B$, hasil gabungannya dinyatakan oleh perkalian matriks $BA$ (urutan dari kanan ke kiri). Inilah makna geometris ketidakkomutatifan perkalian matriks (Bab 1): menukar urutan dua transformasi ruang umumnya menghasilkan keadaan akhir yang berbeda.
+
+Himpunan semua vektor yang dipetakan ke nol ($Ax = 0$) disebut **kernel (*null space*)**, sedangkan himpunan semua hasil pemetaan $Ax$ disebut **citra (*image*)**. Apabila $\det(A) = 0$ (matriks singular, Bab 3), terdapat vektor tak nol di dalam kernel sehingga dimensi ruang citranya menyusut.
+
+**Contoh 5.2.** Misalkan transformasi geser $S = \begin{pmatrix} 1 & 2 \\ 0 & 1 \end{pmatrix}$ dan rotasi $90^\circ$ berlawanan arah jarum jam $R = \begin{pmatrix} 0 & -1 \\ 1 & 0 \end{pmatrix}$ dikenakan pada $v = (2, 1)^T$.
+
+Hasil kedua urutan komposisinya berbeda:
+
+$$SR = \begin{pmatrix} 2 & -1 \\ 1 & 0 \end{pmatrix}, \qquad RS = \begin{pmatrix} 0 & -1 \\ 1 & 2 \end{pmatrix}$$
+
+Rotasi dulu lalu geser menghasilkan $SRv = (3, 2)^T$, sedangkan geser dulu lalu rotasi menghasilkan $RSv = (-1, 4)^T$.
+
+---
+
+## 3. Transformasi Geometri dan Matriks Ortogonal
+
+Empat transformasi linear dasar di bidang 2D memiliki bentuk matriks standar berikut:
+
+1. **Rotasi** berlawanan arah jarum jam sebesar sudut $\theta$:
+
+$$R(\theta) = \begin{pmatrix} \cos\theta & -\sin\theta \\ \sin\theta & \cos\theta \end{pmatrix}$$
+
+2. **Refleksi** terhadap sumbu-$x$: $\begin{pmatrix} 1 & 0 \\ 0 & -1 \end{pmatrix}$ (memiliki $\det = -1$, membalik orientasi bidang).
+3. **Penskalaan (regangan)** sebesar $s_x$ dan $s_y$: $\begin{pmatrix} s_x & 0 \\ 0 & s_y \end{pmatrix}$.
+4. **Geser (*shear*)** horizontal sebesar $k$: $\begin{pmatrix} 1 & k \\ 0 & 1 \end{pmatrix}$ (memiliki $\det = 1$, mempertahankan luas).
+
+### 3.1 Matriks Ortogonal
+
+Matriks persegi $Q$ disebut **matriks ortogonal** apabila kolom-kolomnya membentuk basis ortonormal, yang secara aljabar dinyatakan sebagai:
+
+$$Q^T Q = I \implies Q^{-1} = Q^T$$
+
+Matriks rotasi dan refleksi merupakan contoh utama matriks ortogonal. Dua sifat penting yang selalu dimiliki matriks ortogonal adalah:
+
+* **Mengawetkan panjang dan sudut:** $(Qu) \cdot (Qv) = u^T Q^T Q v = u \cdot v$, sehingga $\Vert{}Qv\Vert{} = \Vert{}v\Vert{}$.
+* **Determinan bernilai $\pm 1$:** $\det(Q) = +1$ untuk rotasi murni dan $\det(Q) = -1$ untuk transformasi yang memuat pencerminan.
+
+---
+
+## 4. Perubahan Koordinat dan Transformasi Kemiripan
+
+Jika kita mengganti vektor basis lama ke basis baru yang kolom-kolomnya disusun dalam matriks transisi $P$, koordinat vektor $v$ pada basis baru berubah menjadi $v' = P^{-1}v$, sedangkan matriks operator $A$ pada basis baru berubah melalui **transformasi kemiripan**:
+
+$$A' = P^{-1} A P$$
+
+Khusus untuk rotasi sumbu koordinat dengan matriks ortogonal $R(\theta)$ (karena $R^{-1} = R^T$), rumusnya menyederhana menjadi:
+
+$$v' = R^T v, \qquad A' = R^T A R$$
+
+Transformasi kemiripan tidak mengubah sifat intrinsik matriks: selalu berlaku $\det(A') = \det(A)$ dan $\operatorname{tr}(A') = \operatorname{tr}(A)$.
+
+**Contoh 5.3.** Operator peregangan $A = \begin{pmatrix} 3 & 0 \\ 0 & 1 \end{pmatrix}$ dilihat dari sistem sumbu yang diputar $\theta = 45^\circ$, dengan $R(45^\circ) = \frac{1}{\sqrt{2}}\begin{pmatrix} 1 & -1 \\ 1 & 1 \end{pmatrix}$.
+
+Pada sumbu baru, matriks operatornya menjadi:
+
+$$A' = R^T A R = \frac{1}{2}\begin{pmatrix} 1 & 1 \\ -1 & 1 \end{pmatrix}\begin{pmatrix} 3 & 0 \\ 0 & 1 \end{pmatrix}\begin{pmatrix} 1 & -1 \\ 1 & 1 \end{pmatrix} = \begin{pmatrix} 2 & -1 \\ -1 & 2 \end{pmatrix}$$
+
+Meskipun seluruh entrinya berubah, nilai invarian tetap terjaga: $\operatorname{tr}(A') = 4 = \operatorname{tr}(A)$ dan $\det(A') = 3 = \det(A)$. Pertanyaan baliknya, bagaimana memilih basis khusus agar matriks tak diagonal seperti $A'$ kembali menjadi bentuk diagonal paling sederhana, akan menjadi bahasan utama pada Bab 6.
+
+---
+
+## 5. Aplikasi Fisika Material: Simetri Kristal dan Invariansi Tensor Hall
+
+### 5.1 Simetri Rotasi $C_6$ pada Grafena dan Vektor Moiré
+
+Kisi heksagonal grafena memiliki simetri rotasi lipat enam ($C_6$), yaitu tidak berubah ketika diputar kelipatan $60^\circ$. Menggunakan matriks rotasi:
+
+$$R(60^\circ) = \begin{pmatrix} 1/2 & -\sqrt{3}/2 \\ \sqrt{3}/2 & 1/2 \end{pmatrix}$$
+
+penerapannya pada vektor basis $a_1 = a(1, 0)^T$ tepat menghasilkan $a_2 = a(1/2, \sqrt{3}/2)^T$, dan pemutaran berulang memenuhi $R(60^\circ)^6 = I$. Selain itu, pada superkisi moiré (Bab 4), vektor kisi timbal balik terpuntir diberikan langsung oleh $b' = R(\theta)b$. Sifat ortogonalitas $R(\theta)$ secara otomatis menjamin $\Vert{}b'\Vert{} = \Vert{}b\Vert{}$.
+
+### 5.2 Invariansi Matriks Resistivitas Efek Hall
+
+Matriks resistivitas efek Hall pada pelat isotropik (Bab 1 dan Bab 3) dapat dipecah menjadi $\rho = \rho_{xx}I + \rho_{xy}J_0$, dengan $J_0 = \begin{pmatrix} 0 & 1 \\ -1 & 0 \end{pmatrix}$. Ketika sumbu pengukuran $(x, y)$ diputar sebarang sudut $\theta$, perhitungan langsung memberikan $R(\theta)^T J_0 R(\theta) = J_0$, sehingga:
+
+$$\rho' = R(\theta)^T \rho R(\theta) = \rho_{xx}I + \rho_{xy}J_0 = \rho$$
+
+Artinya, bentuk matriks resistivitas efek Hall bersifat invarian terhadap rotasi sumbu di bidang sampel.
+
+---
+
+## Latihan Soal
+
+### Soal 1 — Kebebasan Linear dan Ortogonalisasi Gram-Schmidt
+
+1. Tunjukkan bahwa dua vektor basis kisi heksagonal grafena $a_1 = a(1, 0)^T$ dan $a_2 = a(1/2, \sqrt{3}/2)^T$ (dengan $a > 0$) bebas linear, lalu terapkan proses Gram-Schmidt untuk memperoleh basis ortonormalnya.
+2. Terapkan proses Gram-Schmidt pada pasangan vektor $w_1 = (1, 1)^T$ dan $w_2 = (3, -1)^T$, lalu verifikasi bahwa kedua vektor hasil akhirnya saling ortogonal dan berpanjang 1.
+
+### Soal 2 — Matriks Transformasi dan Ketidakkomutatifan Komposisi
+
+1. Susun matriks $\mathbf{2 \times 2}$ untuk rotasi $90^\circ$ berlawanan arah jarum jam ($R$) dan refleksi terhadap sumbu-$x$ ($F$) berdasarkan bayangan vektor basis $\hat{i}$ dan $\hat{j}$.
+2. Hitung komposisi $FR$ dan $RF$, lalu terapkan keduanya pada vektor $v = (2, 1)^T$ untuk menunjukkan bahwa urutan transformasi mengubah hasil akhir.
+3. Selidiki apakah pemetaan $T(x) = Rx + \begin{pmatrix} 1 \\ 0 \end{pmatrix}$ merupakan transformasi linear.
+
+### Soal 3 — Matriks Ortogonal dan Vektor Kisi Moiré Terpuntir
+
+Diberikan matriks transformasi:
+
+$$Q = \frac{1}{5}\begin{pmatrix} 4 & -3 \\ 3 & 4 \end{pmatrix}$$
+
+dan sebuah vektor kisi timbal balik $b = (5, 0)^T$ nm⁻¹.
+
+1. Buktikan bahwa $Q$ adalah matriks ortogonal ($Q^T Q = I$) dan hitung $\det(Q)$.
+2. Hitung vektor kisi terpuntir $b' = Q b$, lalu verifikasi bahwa panjang vektor tetap terjaga ($\Vert{}b'\Vert{} = \Vert{}b\Vert{}$).
+3. Hitung vektor selisih moiré $g_M = b' - b$ beserta panjangnya $\Vert{}g_M\Vert{}$, lalu bandingkan dengan rumus $\Vert{}g_M\Vert{} = 2\Vert{}b\Vert{}\sin(\theta/2)$ dari Bab 4 (menggunakan $\cos\theta = 4/5$).
+
+### Soal 4 — Simetri $C_6$ Grafena dan Invariansi Efek Hall
+
+1. Menggunakan matriks rotasi $R(60^\circ) = \begin{pmatrix} 1/2 & -\sqrt{3}/2 \\ \sqrt{3}/2 & 1/2 \end{pmatrix}$, hitung $R(60^\circ)^2$ dan $R(60^\circ)^3$, lalu tunjukkan bahwa $R(60^\circ)^6 = I$.
+2. Buktikan secara aljabar bahwa untuk sebarang sudut rotasi $\theta$, matriks resistivitas efek Hall $\rho = \begin{pmatrix} \rho_{xx} & \rho_{xy} \\ -\rho_{xy} & \rho_{xx} \end{pmatrix}$ memenuhi $R(\theta)^T \rho R(\theta) = \rho$.
+3. Periksa kebenaran hasil poin 2 secara numerik untuk $\rho = \begin{pmatrix} 3 & 4 \\ -4 & 3 \end{pmatrix} \times 10^{-2}$ Ω·m pada sudut rotasi $\theta = 90^\circ$.
