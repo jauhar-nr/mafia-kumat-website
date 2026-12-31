@@ -1,0 +1,252 @@
+---
+topic: aljabar-linear-dasar
+chapterNumber: 4
+title: Vektor
+slug: 04-vektor
+description: Pada bab ini dibahas perbedaan vektor dan skalar, representasi matriks kolom dan basis satuan, konsep vektor tangen, serta makna geometris hasil kali titik dan hasil kali silang pada usaha mekanis dan gaya Lorentz. Pembahasan ditutup dengan vektor kisi kristal, kisi timbal balik (resiprokal), dan penurunan periode superkisi moiré pada material dua dimensi terpuntir.
+---
+
+## 1. Skalar, Vektor, dan Representasi Matriks
+
+Dalam fisika, besaran fisis dibagi ke dalam dua kelompok utama berdasarkan kebutuhan informasi arah:
+
+* **Skalar:** besaran yang sepenuhnya ditentukan oleh satu bilangan (besar dan satuannya saja), misalnya massa, suhu, energi, dan jarak.
+* **Vektor:** besaran yang memiliki besar (magnitudo) sekaligus arah di dalam ruang, misalnya perpindahan, kecepatan, gaya, dan medan listrik.
+
+### 1.1 Representasi Matriks Kolom dan Basis $\hat{i}, \hat{j}, \hat{k}$
+
+Sebuah vektor $v$ di ruang tiga dimensi dapat ditulis sebagai **matriks kolom** berukuran $3 \times 1$ (Bab 1) maupun sebagai kombinasi tiga **vektor basis satuan** $\hat{i}, \hat{j}, \hat{k}$ yang masing-masing menunjuk ke arah sumbu $+x$, $+y$, dan $+z$:
+
+$$
+\hat{i} = \begin{pmatrix} 1 \\ 0 \\ 0 \end{pmatrix}, \qquad
+\hat{j} = \begin{pmatrix} 0 \\ 1 \\ 0 \end{pmatrix}, \qquad
+\hat{k} = \begin{pmatrix} 0 \\ 0 \\ 1 \end{pmatrix}
+$$
+
+Dengan demikian, penulisan kolom dan penulisan basis menyatakan objek yang sama:
+
+$$
+v = \begin{pmatrix} v_x \\ v_y \\ v_z \end{pmatrix} = v_x \hat{i} + v_y \hat{j} + v_z \hat{k}
+$$
+
+### 1.2 Operasi Dasar, Norma, dan Vektor Satuan
+
+Karena vektor adalah matriks kolom, penjumlahan, pengurangan, dan perkalian skalar dilakukan komponen demi komponen:
+
+$$
+u \pm v = \begin{pmatrix} u_x \pm v_x \\ u_y \pm v_y \\ u_z \pm v_z \end{pmatrix}, \qquad
+c v = \begin{pmatrix} c v_x \\ c v_y \\ c v_z \end{pmatrix}
+$$
+
+Panjang (norma Euclidean) vektor $v$ dihitung lewat teorema Pythagoras:
+
+$$
+\|v\| = \sqrt{v_x^2 + v_y^2 + v_z^2}
+$$
+
+Jika $v \neq 0$, kita dapat memperoleh **vektor satuan** $\hat{v}$ yang berpanjang tepat 1 dengan arah yang sama:
+
+$$
+\hat{v} = \frac{v}{\|v\|}
+$$
+
+### 1.3 Mengenal Vektor Tangen (Vektor Singgung)
+
+Saat sebuah partikel atau elektron bergerak menyusuri lintasan melengkung, arah geraknya terus berubah dari satu titik ke titik berikutnya. **Vektor tangen** di suatu titik lintasan adalah vektor yang menyinggung kurva di titik tersebut dan menunjuk tepat ke arah gerak sesaat.
+
+Dalam mekanika, vektor kecepatan $v$ selalu merupakan vektor tangen terhadap lintasan posisi partikel. Membagi vektor kecepatan dengan kelajuannya menghasilkan **vektor tangen satuan** $\hat{T} = v / \|v\|$.
+
+**Contoh 4.1.** Sebuah partikel bergerak pada lintasan melingkar berjari-jari 5 m di bidang $x$-$y$. Pada saat tertentu, posisi partikel adalah $r = \begin{pmatrix} 3 \\ 4 \\ 0 \end{pmatrix}$ m dan kecepatannya $v = \begin{pmatrix} -8 \\ 6 \\ 0 \end{pmatrix}$ m/s.
+
+Kelajuannya adalah $\|v\| = \sqrt{(-8)^2 + 6^2 + 0^2} = 10$ m/s, sehingga vektor tangen satuannya:
+
+$$
+\hat{T} = \frac{v}{\|v\|} = \begin{pmatrix} -0{,}8 \\ 0{,}6 \\ 0 \end{pmatrix} = -0{,}8\hat{i} + 0{,}6\hat{j}
+$$
+
+---
+
+## 2. Hasil Kali Titik (*Dot Product*) dan Usaha Mekanis
+
+**Hasil kali titik** antara dua vektor $u$ dan $v$ menghasilkan sebuah **bilangan skalar**, yang dapat dihitung lewat perkalian matriks transpos $u^T v$ maupun lewat sudut apit $\theta$ di antara keduanya:
+
+$$
+u \cdot v = u_x v_x + u_y v_y + u_z v_z = \|u\|\|v\|\cos\theta
+$$
+
+**Makna geometris:** hasil kali titik mengukur seberapa besar dua vektor saling searah. Dari definisi di atas langsung diperoleh tiga kegunaan utama:
+
+1. **Sudut antarvektor:** $\cos\theta = \frac{u \cdot v}{\|u\|\|v\|}$.
+2. **Syarat ortogonalitas (tegak lurus):** dua vektor tak nol saling tegak lurus jika dan hanya jika $u \cdot v = 0$.
+3. **Proyeksi vektor:** komponen vektor $u$ yang jatuh sejajar arah vektor $v$ adalah:
+
+$$
+\operatorname{proj}_v(u) = \frac{u \cdot v}{\|v\|^2} v
+$$
+
+> **Catatan:** Berbeda dengan bilangan real, syarat $u \cdot v = 0$ tidak berarti salah satu vektornya bernilai nol. Misalnya $r = (3, 4, 0)^T$ dan vektor tangen $v = (-8, 6, 0)^T$ pada Contoh 4.1 keduanya tak nol, namun $r \cdot v = -24 + 24 = 0$ karena jari-jari lingkaran selalu tegak lurus terhadap garis singgungnya.
+
+### Aplikasi Fisika: Usaha Mekanis
+
+Usaha $W$ yang dilakukan gaya konstan $F$ sepanjang perpindahan $s$ didefinisikan sebagai hasil kali titik keduanya:
+
+$$
+W = F \cdot s = \|F\|\|s\|\cos\theta
+$$
+
+Hanya komponen gaya yang sejajar dengan arah perpindahan ($\|F\|\cos\theta$) yang menyumbang usaha. Apabila gaya selalu tegak lurus terhadap perpindahan ($\theta = 90^\circ$), usahanya tepat nol. Prinsip serupa muncul pada disipasi panas Joule $J \cdot E$ di efek Hall (Bab 3).
+
+**Contoh 4.2.** Sebuah balok ditarik gaya tetap $F = \begin{pmatrix} 12 \\ 5 \\ 0 \end{pmatrix}$ N sehingga berpindah sebesar $s = \begin{pmatrix} 4 \\ 3 \\ 0 \end{pmatrix}$ m.
+
+Usaha yang dilakukan adalah $W = (12)(4) + (5)(3) = 48 + 15 = 63$ J. Dengan $\|F\| = 13$ N dan $\|s\| = 5$ m, sudut antara gaya dan perpindahan memenuhi $\cos\theta = \frac{63}{65}$, yaitu $\theta \approx 14{,}25^\circ$. Komponen vektor gaya yang searah perpindahan adalah:
+
+$$
+\operatorname{proj}_s(F) = \frac{63}{25}\begin{pmatrix} 4 \\ 3 \\ 0 \end{pmatrix} = \begin{pmatrix} 10{,}08 \\ 7{,}56 \\ 0 \end{pmatrix}
+$$
+
+dalam satuan N.
+
+---
+
+## 3. Hasil Kali Silang (*Cross Product*) dan Aturan Tangan Kanan
+
+Khusus pada ruang tiga dimensi, **hasil kali silang** $u \times v$ menghasilkan sebuah **vektor baru** yang tegak lurus terhadap bidang yang dibentuk oleh $u$ dan $v$. Cara paling praktis menghitungnya adalah melalui determinan $3 \times 3$ (Bab 3):
+
+$$
+u \times v = \det\begin{pmatrix} \hat{i} & \hat{j} & \hat{k} \\ u_x & u_y & u_z \\ v_x & v_y & v_z \end{pmatrix} = (u_y v_z - u_z v_y)\hat{i} - (u_x v_z - u_z v_x)\hat{j} + (u_x v_y - u_y v_x)\hat{k}
+$$
+
+**Makna geometris dan aturan tangan kanan:**
+
+* **Besar:** $\|u \times v\| = \|u\|\|v\|\sin\theta$, yang tepat sama dengan **luas jajargenjang** bersisi $u$ dan $v$.
+* **Arah:** lipatkan jari-jari tangan kanan dari vektor pertama ($u$) ke vektor kedua ($v$) melalui sudut terkecil; arah ibu jari menunjukkan arah $u \times v$.
+* **Antikomutatif:** menukar urutan perkalian membalik arah vektor hasil, yaitu $u \times v = -(v \times u)$.
+* **Sejajar:** dua vektor sejajar selalu memenuhi $u \times v = 0$.
+
+> **Catatan:** Selain antikomutatif, hasil kali silang juga tidak bersifat asosiatif, yaitu $(u \times v) \times w \neq u \times (v \times w)$. Sebagai contoh sederhana, $(\hat{i} \times \hat{i}) \times \hat{j} = 0$, sedangkan $\hat{i} \times (\hat{i} \times \hat{j}) = \hat{i} \times \hat{k} = -\hat{j}$.
+
+### Hasil Kali Tripel Skalar dan Volume
+
+Menggabungkan hasil kali titik dan hasil kali silang pada tiga vektor 3D menghasilkan **hasil kali tripel skalar**, yang bernilai sama dengan determinan matriks $3 \times 3$ berisi ketiga vektor tersebut:
+
+$$
+a_1 \cdot (a_2 \times a_3) = \det\begin{pmatrix} a_{1x} & a_{1y} & a_{1z} \\ a_{2x} & a_{2y} & a_{2z} \\ a_{3x} & a_{3y} & a_{3z} \end{pmatrix}
+$$
+
+Nilai mutlaknya $|a_1 \cdot (a_2 \times a_3)|$ tepat menyatakan **volume paralelepipedum** yang dibentuk oleh ketiga vektor.
+
+### Aplikasi Fisika: Gaya Lorentz dan Torsi
+
+Dua besaran fundamental fisika yang langsung berbentuk hasil kali silang adalah **torsi** $\tau = r \times F$ dan **gaya Lorentz** pada muatan $q$ berkecepatan $v$ di dalam medan magnet $B$:
+
+$$
+F = q(v \times B)
+$$
+
+Karena $v \times B$ selalu tegak lurus terhadap $v$, laju usaha gaya magnetik selalu bernilai $F \cdot v = 0$. Artinya, medan magnet hanya membelokkan lintasan muatan tanpa mengubah kelajuan maupun energi kinetiknya.
+
+**Contoh 4.3.** Muatan $q = 2 \times 10^{-6}$ C bergerak dengan kecepatan $v = \begin{pmatrix} 3 \\ 1 \\ 0 \end{pmatrix} \times 10^4$ m/s dalam medan magnet $B = \begin{pmatrix} 0 \\ 2 \\ 4 \end{pmatrix}$ T.
+
+Hasil kali silangnya:
+
+$$
+v \times B = \det\begin{pmatrix} \hat{i} & \hat{j} & \hat{k} \\ 3 & 1 & 0 \\ 0 & 2 & 4 \end{pmatrix} \times 10^4 = \begin{pmatrix} 4 \\ -12 \\ 6 \end{pmatrix} \times 10^4
+$$
+
+dalam satuan m·T/s. Gaya Lorentz yang bekerja adalah $F = q(v \times B) = \begin{pmatrix} 0{,}08 \\ -0{,}24 \\ 0{,}12 \end{pmatrix}$ N, dengan besar $\|F\| = 0{,}02\sqrt{16 + 144 + 36} = 0{,}28$ N.
+
+---
+
+## 4. Vektor Kisi Kristal, Ruang Timbal Balik, dan Superkisi Moiré
+
+Susunan atom periodik pada kristal dideskripsikan dengan **vektor basis kisi** $a_1, a_2, a_3$. Setiap posisi atom yang setara dapat dicapai melalui kombinasi bulat $R = n_1 a_1 + n_2 a_2 + n_3 a_3$, dan volume sel primitifnya diberikan langsung oleh $V = |a_1 \cdot (a_2 \times a_3)|$.
+
+Untuk menganalisis gelombang elektron maupun difraksi sinar-X di dalam kristal, fisikawan membangun **kisi resiprokal (kisi timbal balik)** yang vektor basisnya didefinisikan memakai hasil kali silang:
+
+$$
+b_1 = \frac{2\pi}{V}(a_2 \times a_3), \qquad
+b_2 = \frac{2\pi}{V}(a_3 \times a_1), \qquad
+b_3 = \frac{2\pi}{V}(a_1 \times a_2)
+$$
+
+Seluruh pasangan vektor kisi nyata dan kisi timbal balik memenuhi sifat ortogonalitas $a_i \cdot b_j = 2\pi$ (jika $i = j$) dan $0$ (jika $i \neq j$). Daerah sel satuan di dalam ruang timbal balik ini dikenal sebagai **Zona Brillouin**.
+
+### Superkisi Moiré pada Material Dua Dimensi Terpuntir
+
+Pada lembaran material 2D seperti grafena, vektor basis kisinya adalah:
+
+$$
+a_1 = a\begin{pmatrix} 1 \\ 0 \\ 0 \end{pmatrix}, \qquad
+a_2 = a\begin{pmatrix} 1/2 \\ \sqrt{3}/2 \\ 0 \end{pmatrix}
+$$
+
+dengan jarak kisi $a \approx 0{,}246$ nm dan sudut apit $60^\circ$. Menggunakan vektor bantu tegak lurus $a_3 = \hat{k}$ diperoleh $V = \frac{\sqrt{3}}{2}a^2$ serta vektor kisi timbal balik $b_1 = \frac{2\pi}{a}\begin{pmatrix} 1 \\ -1/\sqrt{3} \\ 0 \end{pmatrix}$ dan $b_2 = \frac{4\pi}{\sqrt{3}a}\begin{pmatrix} 0 \\ 1 \\ 0 \end{pmatrix}$, keduanya berpanjang $\|b\| = \frac{4\pi}{\sqrt{3}a}$.
+
+Sekarang bayangkan dua lembar kristal 2D identik ditumpuk, lalu lembar kedua dipuntir dengan sudut kecil $\theta$. Panjang vektor timbal baliknya tetap ($\|b'\| = \|b\|$), namun arahnya menyimpang sejauh $\theta$. Interferensi periodik antar kedua lapisan membentuk **pola moiré** yang dikendalikan oleh vektor selisih:
+
+$$
+g_M = b' - b
+$$
+
+Panjang $g_M$ langsung diturunkan memakai hasil kali titik:
+
+$$
+\|g_M\|^2 = (b' - b)\cdot(b' - b) = \|b'\|^2 + \|b\|^2 - 2\|b'\|\|b\|\cos\theta = 2\|b\|^2(1 - \cos\theta)
+$$
+
+Dengan identitas $1 - \cos\theta = 2\sin^2(\theta/2)$, diperoleh:
+
+$$
+\|g_M\| = 2\|b\|\sin\!\left(\frac{\theta}{2}\right)
+$$
+
+Karena ukuran ruang nyata berbanding terbalik dengan panjang vektor di ruang timbal balik ($L_M / a = \|b\| / \|g_M\|$), **periode superkisi moiré** di ruang nyata menjadi:
+
+$$
+L_M = \frac{a}{2\sin(\theta/2)}
+$$
+
+**Contoh 4.4.** Pada grafena dua lapis terpuntir dengan $a = 0{,}246$ nm dan sudut ajaib (*magic angle*) $\theta = 1{,}1^\circ$, nilai $2\sin(0{,}55^\circ) \approx 0{,}0192$. Periode pola moiré di ruang nyata melonjak menjadi:
+
+$$
+L_M = \frac{0{,}246}{0{,}0192} \approx 12{,}81
+$$
+
+dalam satuan nm, lebih dari 52 kali jarak antaratom aslinya. Sebaliknya, daerah timbal balik (Zona Brillouin moiré) menciut menjadi sekitar $1/52$ dari ukuran semula.
+
+---
+
+## Latihan Soal
+
+### Soal 1 — Operasi Dasar, Norma, dan Vektor Tangen
+
+Diberikan dua vektor $u = \begin{pmatrix} 2 \\ -1 \\ 2 \end{pmatrix}$ dan $v = \begin{pmatrix} 4 \\ 3 \\ 0 \end{pmatrix}$.
+
+1. Hitung $u + v$, $3u - v$, panjang $\|u\|$ dan $\|v\|$, serta vektor satuan $\hat{u}$.
+2. Sebuah partikel bergerak melingkar pada bidang $x$-$y$. Pada suatu saat, vektor posisinya $r = \begin{pmatrix} 6 \\ -8 \\ 0 \end{pmatrix}$ cm dan kecepatan tangensialnya $v_t = \begin{pmatrix} 4 \\ 3 \\ 0 \end{pmatrix}$ cm/s. Tentukan vektor tangen satuan $\hat{T}$ dan buktikan bahwa $r$ tegak lurus terhadap $v_t$.
+
+### Soal 2 — Hasil Kali Titik, Usaha, dan Sudut Ikatan Kristal
+
+1. Sebuah gaya konstan $F = \begin{pmatrix} 10 \\ -4 \\ 2 \end{pmatrix}$ N memindahkan benda sejauh $s = \begin{pmatrix} 3 \\ 4 \\ 0 \end{pmatrix}$ m. Hitung usaha $W = F \cdot s$ (dalam J) dan vektor proyeksi gaya $\operatorname{proj}_s(F)$ pada arah perpindahan.
+2. Pada kristal silikon dan intan, arah dua ikatan atom tetangga terdekat dinyatakan oleh vektor $d_1 = \begin{pmatrix} 1 \\ 1 \\ 1 \end{pmatrix}$ dan $d_2 = \begin{pmatrix} 1 \\ -1 \\ -1 \end{pmatrix}$. Gunakan hasil kali titik untuk menghitung sudut ikatan tetrahedral di antara keduanya.
+
+### Soal 3 — Hasil Kali Silang dan Volume Sel Primitif BCC
+
+1. Untuk $p = \begin{pmatrix} 2 \\ -1 \\ 3 \end{pmatrix}$ dan $q = \begin{pmatrix} 1 \\ 2 \\ -2 \end{pmatrix}$, hitung $p \times q$, tunjukkan bahwa $q \times p = -(p \times q)$, dan periksa bahwa $p \times q$ tegak lurus terhadap $p$ maupun $q$.
+2. Kristal logam berstruktur kubus berpusat badan (BCC) dengan konstanta kisi $a$ memiliki tiga vektor basis primitif:
+
+$$
+a_1 = \frac{a}{2}\begin{pmatrix} -1 \\ 1 \\ 1 \end{pmatrix}, \qquad
+a_2 = \frac{a}{2}\begin{pmatrix} 1 \\ -1 \\ 1 \end{pmatrix}, \qquad
+a_3 = \frac{a}{2}\begin{pmatrix} 1 \\ 1 \\ -1 \end{pmatrix}
+$$
+
+Gunakan hasil kali tripel skalar $V = |a_1 \cdot (a_2 \times a_3)|$ untuk membuktikan bahwa volume sel primitif BCC tepat sama dengan $\frac{1}{2}a^3$.
+
+### Soal 4 — Kisi Timbal Balik dan Superkisi Moiré 2D
+
+Sebuah lembaran material dua dimensi berkisi persegi dengan jarak antaratom $a = 0{,}40$ nm memiliki vektor basis $a_1 = a\begin{pmatrix} 1 \\ 0 \\ 0 \end{pmatrix}$, $a_2 = a\begin{pmatrix} 0 \\ 1 \\ 0 \end{pmatrix}$, dan vektor bantu tegak lurus $a_3 = \begin{pmatrix} 0 \\ 0 \\ 1 \end{pmatrix}$.
+
+1. Hitung vektor basis kisi timbal balik $b_1$ dan $b_2$, tentukan panjang $\|b_1\|$, lalu verifikasi bahwa $a_1 \cdot b_1 = 2\pi$ dan $a_1 \cdot b_2 = 0$.
+2. Dua lembaran identik tersebut ditumpuk dan dipuntir dengan sudut $\theta = 2^\circ$. Gunakan hubungan $g_M = b' - b$ untuk menghitung rasio $\|g_M\| / \|b\|$ dan periode superkisi moiré $L_M$ dalam satuan nm.
+3. Jelaskan secara singkat mengapa memperkecil sudut puntir $\theta$ memperbesar ukuran pola moiré di ruang nyata sekaligus menciutkan daerah timbal balik (Zona Brillouin moiré).
