@@ -1,0 +1,310 @@
+---
+topic: aljabar-linear-dasar
+chapterNumber: 3
+title: Operasi Matriks Lanjutan
+slug: 03-operasi-matriks-lanjutan
+description: Pada bab ini dibahas empat besaran dan operasi khusus matriks persegi, yaitu determinan, adjoin, invers, dan trace, beserta makna geometrisnya. Pembahasan juga mengulas matriks singular sebagai tanda runtuhnya dimensi sistem fisik serta penerapan invers matriks untuk menurunkan tensor konduktivitas dari matriks resistivitas ohmik.
+---
+
+## 1. Determinan Matriks
+
+Pada ruang dua dimensi dan tiga dimensi, matriks persegi $A$ bekerja sebagai transformasi yang memetakan bangun geometri menjadi bangun baru. **Determinan**, ditulis $\det(A)$ atau $|A|$, adalah sebuah bilangan skalar yang merangkum efek transformasi tersebut terhadap ukuran ruang.
+
+Secara geometris, nilai mutlak $|\det(A)|$ menyatakan **faktor skala luas** (pada 2D) atau **faktor skala volume** (pada 3D) dari bangun hasil transformasi. Tanda determinan turut menyimpan informasi orientasi: $\det(A) > 0$ berarti orientasi ruang terjaga, sedangkan $\det(A) < 0$ berarti orientasi ruang terbalik seperti pencerminan.
+
+### 1.1 Determinan Matriks $2 \times 2$
+
+Untuk matriks persegi $2 \times 2$, determinan dihitung dari selisih hasil kali diagonal utama dan diagonal samping:
+
+$$
+A = \begin{pmatrix} a & b \\ c & d \end{pmatrix}, \qquad \det(A) = ad - bc
+$$
+
+**Contoh 3.1.** Misalkan diberikan matriks:
+
+$$
+A = \begin{pmatrix} 3 & 1 \\ 2 & 4 \end{pmatrix}
+$$
+
+Determinannya adalah $\det(A) = (3)(4) - (1)(2) = 12 - 2 = 10$. Persegi satuan berluas 1 akan diregangkan oleh $A$ menjadi jajargenjang berluas 10 tanpa membalik orientasinya.
+
+### 1.2 Determinan Matriks $3 \times 3$
+
+Untuk matriks $3 \times 3$, terdapat tiga cara utama yang menghasilkan nilai yang sama. Sebagai ilustrasi, kita hitung determinan matriks:
+
+$$
+M = \begin{pmatrix} 2 & 1 & 3 \\ 1 & 0 & 2 \\ 4 & 1 & 5 \end{pmatrix}
+$$
+
+#### a. Aturan Sarrus
+
+Salin dua kolom pertama ke sebelah kanan matriks, jumlahkan hasil kali tiga diagonal menurun, lalu kurangkan dengan hasil kali tiga diagonal menaik:
+
+$$
+\det(M) = \bigl[(2)(0)(5) + (1)(2)(4) + (3)(1)(1)\bigr] - \bigl[(4)(0)(3) + (1)(2)(2) + (5)(1)(1)\bigr]
+$$
+
+$$
+\det(M) = (0 + 8 + 3) - (0 + 4 + 5) = 11 - 9 = 2
+$$
+
+> **Catatan:** Aturan Sarrus hanya berlaku untuk matriks $3 \times 3$. Metode ini gagal jika diterapkan pada matriks berukuran $4 \times 4$ atau lebih besar.
+
+#### b. Ekspansi Kofaktor
+
+Untuk matriks $n \times n$, **minor** $M_{ij}$ adalah determinan submatriks yang diperoleh dengan menghapus baris ke-$i$ dan kolom ke-$j$. **Kofaktor** $C_{ij}$ menyertakan faktor tanda papan catur $(-1)^{i+j}$:
+
+$$
+C_{ij} = (-1)^{i+j} M_{ij}
+$$
+
+Pada ukuran $3 \times 3$, pola tanda pada baris pertama adalah $+, -, +$. Ekspansi sepanjang baris pertama matriks $M$ memberikan:
+
+$$
+\det(M) = a_{11} C_{11} + a_{12} C_{12} + a_{13} C_{13}
+$$
+
+$$
+\det(M) = 2\det\begin{pmatrix} 0 & 2 \\ 1 & 5 \end{pmatrix} - 1\det\begin{pmatrix} 1 & 2 \\ 4 & 5 \end{pmatrix} + 3\det\begin{pmatrix} 1 & 0 \\ 4 & 1 \end{pmatrix}
+$$
+
+$$
+\det(M) = 2(0 - 2) - 1(5 - 8) + 3(1 - 0) = -4 + 3 + 3 = 2
+$$
+
+Ekspansi kofaktor dapat dilakukan sepanjang baris atau kolom mana saja. Memilih baris atau kolom yang paling banyak memuat angka 0 (misalnya baris kedua pada $M$) akan mempercepat perhitungan.
+
+#### c. Operasi Baris Elementer (OBE)
+
+Determinan matriks segitiga atas sama dengan hasil kali seluruh entri diagonal utamanya. Saat mengubah matriks ke bentuk segitiga atas dengan OBE (Bab 2), perhatikan tiga aturan berikut:
+
+1. Menukar dua baris ($R_i \leftrightarrow R_j$) mengalikan determinan dengan $-1$.
+2. Mengalikan satu baris dengan skalar $k \neq 0$ ($R_i \to k R_i$) mengalikan determinan dengan $k$.
+3. Menambahkan kelipatan satu baris ke baris lain ($R_i \to R_i + c R_j$) tidak mengubah determinan.
+
+Untuk matriks $M$:
+
+1. Tukar $R_1 \leftrightarrow R_2$ agar elemen pivot 1 berada di posisi atas (mencatat faktor $-1$):
+
+$$
+M_1 = \begin{pmatrix} 1 & 0 & 2 \\ 2 & 1 & 3 \\ 4 & 1 & 5 \end{pmatrix}, \qquad \det(M) = -\det(M_1)
+$$
+
+2. Lakukan $R_2 \to R_2 - 2R_1$ dan $R_3 \to R_3 - 4R_1$ (determinan tetap):
+
+$$
+M_2 = \begin{pmatrix} 1 & 0 & 2 \\ 0 & 1 & -1 \\ 0 & 1 & -3 \end{pmatrix}
+$$
+
+3. Lakukan $R_3 \to R_3 - R_2$ (determinan tetap):
+
+$$
+M_3 = \begin{pmatrix} 1 & 0 & 2 \\ 0 & 1 & -1 \\ 0 & 0 & -2 \end{pmatrix}
+$$
+
+Hasil kali diagonal utama $M_3$ adalah $(1)(1)(-2) = -2$. Mengingat faktor $-1$ pada langkah pertama, diperoleh $\det(M) = -(-2) = 2$.
+
+---
+
+## 2. Matriks Adjoin
+
+**Matriks adjoin** (atau *adjugate*) dari matriks persegi $A$, ditulis $\operatorname{adj}(A)$, didefinisikan sebagai transpos dari matriks kofaktor $C$:
+
+$$
+\operatorname{adj}(A) = C^T
+$$
+
+Matriks ini selalu memenuhi identitas fundamental:
+
+$$
+A \operatorname{adj}(A) = \operatorname{adj}(A) A = \det(A) I
+$$
+
+**Makna geometris:** Saat $\det(A) \neq 0$, hubungan di atas menunjukkan $\operatorname{adj}(A) = \det(A) A^{-1}$. Artinya, $\operatorname{adj}(A)$ membalikkan arah transformasi $A$ sekaligus menskalakannya dengan faktor luas atau volume $\det(A)$. Di ruang 3D, kofaktor-kofaktor penyusunnya merepresentasikan luas bertanda dari sisi-sisi bangun hasil transformasi. Keunggulan utama adjoin adalah sifatnya yang selalu terdefinisi bagi semua matriks persegi, bahkan ketika $\det(A) = 0$.
+
+> **Catatan:** Matriks adjoin klasik $\operatorname{adj}(A) = C^T$ di bab ini berbeda dengan *Hermitian adjoint* $A^\dagger$ yang kelak dijumpai pada mekanika kuantum.
+
+### 2.1 Contoh Adjoin $2 \times 2$
+
+Untuk $A = \begin{pmatrix} a & b \\ c & d \end{pmatrix}$, tukar entri diagonal utama dan ubah tanda diagonal samping:
+
+$$
+\operatorname{adj}(A) = \begin{pmatrix} d & -b \\ -c & a \end{pmatrix}
+$$
+
+**Contoh 3.2.** Diberikan matriks:
+
+$$
+P = \begin{pmatrix} 4 & 2 \\ 3 & 2 \end{pmatrix}
+$$
+
+Nilai determinannya $\det(P) = (4)(2) - (2)(3) = 2$, sedangkan matriks adjoinnya adalah:
+
+$$
+\operatorname{adj}(P) = \begin{pmatrix} 2 & -2 \\ -3 & 4 \end{pmatrix}
+$$
+
+Perkalian $P \operatorname{adj}(P)$ tepat menghasilkan $2I$.
+
+### 2.2 Contoh Adjoin $3 \times 3$
+
+**Contoh 3.3.** Untuk matriks $M$ dari Bagian 1.2 (dengan $\det(M) = 2$), kesembilan kofaktornya membentuk matriks kofaktor:
+
+$$
+C = \begin{pmatrix} -2 & 3 & 1 \\ -2 & -2 & 2 \\ 2 & -1 & -1 \end{pmatrix}
+$$
+
+Melakukan transpos terhadap $C$ menghasilkan matriks adjoin:
+
+$$
+\operatorname{adj}(M) = C^T = \begin{pmatrix} -2 & -2 & 2 \\ 3 & -2 & -1 \\ 1 & 2 & -1 \end{pmatrix}
+$$
+
+Hasil perkalian $M \operatorname{adj}(M)$ menghasilkan $2 I$, sesuai identitas fundamental.
+
+---
+
+## 3. Invers Matriks
+
+Matriks tidak memiliki operasi pembagian langsung seperti $A / B$ karena perkalian matriks tidak komutatif. Sebagai penggantinya, digunakan **invers matriks**. Matriks persegi $A$ dikatakan memiliki invers $A^{-1}$ apabila:
+
+$$
+A A^{-1} = A^{-1} A = I
+$$
+
+**Makna geometris:** Jika $A$ memetakan vektor $x$ ke $y = Ax$ dengan faktor skala luas atau volume $|\det(A)|$, maka $A^{-1}$ adalah transformasi balik yang mengembalikan $y$ tepat ke posisi semula $x = A^{-1}y$ dengan faktor skala kebalikannya, yaitu $\det(A^{-1}) = 1/\det(A)$.
+
+### 3.1 Metode Perhitungan Invers
+
+Syarat mutlak agar $A^{-1}$ ada adalah $\det(A) \neq 0$ (matriks **nonsingular**). Dua metode utama untuk memperolehnya adalah:
+
+1. **Metode Adjoin:** membagi seluruh entri matriks adjoin dengan determinan:
+
+$$
+A^{-1} = \frac{1}{\det(A)} \operatorname{adj}(A)
+$$
+
+Dari Contoh 3.2 dan Contoh 3.3 langsung diperoleh:
+
+$$
+P^{-1} = \frac{1}{2} \begin{pmatrix} 2 & -2 \\ -3 & 4 \end{pmatrix} = \begin{pmatrix} 1 & -1 \\ -3/2 & 2 \end{pmatrix}, \qquad M^{-1} = \frac{1}{2} \begin{pmatrix} -2 & -2 & 2 \\ 3 & -2 & -1 \\ 1 & 2 & -1 \end{pmatrix} = \begin{pmatrix} -1 & -1 & 1 \\ 3/2 & -1 & -1/2 \\ 1/2 & 1 & -1/2 \end{pmatrix}
+$$
+
+2. **Metode Gauss-Jordan:** menyandingkan $A$ dengan matriks identitas menjadi $[A \mid I]$, lalu menerapkan OBE hingga sisi kiri berubah menjadi $I$. Sisi kanan otomatis menjadi $A^{-1}$.
+
+> **Catatan:** Hati-hati terhadap dua kesalahan umum: urutan invers perkalian harus dibalik, $(AB)^{-1} = B^{-1}A^{-1}$ (bukan $A^{-1}B^{-1}$), dan invers tidak dapat didistribusikan ke penjumlahan, $(A+B)^{-1} \neq A^{-1} + B^{-1}$. Sebagai uji sederhana, untuk $A = B = I$ diperoleh $(I+I)^{-1} = \frac{1}{2}I$, sedangkan $I^{-1} + I^{-1} = 2I$.
+
+---
+
+## 4. Matriks Singular dan Runtuhnya Dimensi Fisik
+
+Ketika $\det(A) = 0$, matriks $A$ disebut **singular** dan tidak memiliki invers. Pada rumus $A^{-1} = \frac{1}{\det(A)} \operatorname{adj}(A)$, pembagian oleh nol ($1/0$) tidak terdefinisi secara matematis.
+
+Secara geometris, $\det(A) = 0$ berarti luas atau volume ruang hasil transformasi menyusut menjadi nol: bidang 2D dipipihkan menjadi garis atau titik, dan ruang 3D dipipihkan menjadi bidang, garis, atau titik. Akibatnya, banyak vektor masukan berbeda dipetakan ke keluaran yang sama sehingga informasi keadaan awal hilang dan tidak dapat dibalik secara tunggal.
+
+**Contoh 3.4.** Matriks berikut memiliki $\det(S) = (2)(2) - (4)(1) = 0$:
+
+$$
+S = \begin{pmatrix} 2 & 4 \\ 1 & 2 \end{pmatrix}
+$$
+
+Dua vektor berbeda $x_1 = \begin{pmatrix} 1 \\ 0 \end{pmatrix}$ dan $x_2 = \begin{pmatrix} -1 \\ 1 \end{pmatrix}$ sama-sama dipetakan ke keluaran identik:
+
+$$
+S x_1 = \begin{pmatrix} 2 \\ 1 \end{pmatrix}, \qquad S x_2 = \begin{pmatrix} 2 \\ 1 \end{pmatrix}
+$$
+
+Dalam fisika, $\det(A) = 0$ menandakan **runtuhnya derajat kebebasan independen** atau hilangnya hubungan satu-ke-satu antara masukan dan keluaran suatu sistem fisik.
+
+---
+
+## 5. Trace Matriks
+
+**Trace** (jejak) matriks persegi $A$ berukuran $n \times n$ adalah jumlah seluruh entri pada diagonal utamanya:
+
+$$
+\operatorname{tr}(A) = \sum_{i=1}^{n} a_{ii} = a_{11} + a_{22} + \dots + a_{nn}
+$$
+
+Tiga sifat terpenting trace adalah:
+
+1. **Linearitas:** $\operatorname{tr}(\alpha A + \beta B) = \alpha \operatorname{tr}(A) + \beta \operatorname{tr}(B)$.
+2. **Invariansi transpos:** $\operatorname{tr}(A^T) = \operatorname{tr}(A)$.
+3. **Sifat siklik:** $\operatorname{tr}(AB) = \operatorname{tr}(BA)$, meskipun secara umum $AB \neq BA$.
+
+Secara geometris, untuk deformasi yang sangat kecil di sekitar identitas ($I + \varepsilon A$), berlaku hampiran $\det(I + \varepsilon A) \approx 1 + \varepsilon \operatorname{tr}(A)$. Oleh karena itu, trace mengukur **laju perubahan volume relatif**. Di fisika material, trace dari tensor regangan kristal langsung menyatakan perubahan volume relatif $\Delta V / V$ akibat tarikan atau tekanan.
+
+---
+
+## 6. Aplikasi Fisika Material: Konduktivitas dan Resistivitas Ohmik
+
+Pada konduktor dua dimensi di dalam medan magnet tegak lurus (efek Hall, Bab 1), medan listrik $E$ dan rapat arus $J$ tidak lagi sejajar dan dihubungkan oleh matriks resistivitas $\rho$:
+
+$$
+\begin{pmatrix} E_x \\ E_y \end{pmatrix} = \rho \begin{pmatrix} J_x \\ J_y \end{pmatrix}, \qquad \rho = \begin{pmatrix} \rho_{xx} & \rho_{xy} \\ -\rho_{xy} & \rho_{xx} \end{pmatrix}
+$$
+
+Untuk mencari rapat arus dari medan listrik ($J = \sigma E$), kita memerlukan **matriks konduktivitas** $\sigma = \rho^{-1}$. Determinannya adalah $\det(\rho) = \rho_{xx}^2 + \rho_{xy}^2$, sehingga:
+
+$$
+\sigma = \rho^{-1} = \frac{1}{\rho_{xx}^2 + \rho_{xy}^2} \begin{pmatrix} \rho_{xx} & -\rho_{xy} \\ \rho_{xy} & \rho_{xx} \end{pmatrix}
+$$
+
+**Contoh 3.5.** Sebuah semikonduktor terdoping memiliki matriks resistivitas $\rho = \begin{pmatrix} 3 & 4 \\ -4 & 3 \end{pmatrix} \times 10^{-2}$ Ω·m. Determinannya adalah $\det(\rho) = (3^2 + 4^2) \times 10^{-4} = 25 \times 10^{-4}$ (Ω·m)², sehingga matriks konduktivitasnya:
+
+$$
+\sigma = \frac{10^{-2}}{25 \times 10^{-4}} \begin{pmatrix} 3 & -4 \\ 4 & 3 \end{pmatrix} = \begin{pmatrix} 12 & -16 \\ 16 & 12 \end{pmatrix}
+$$
+
+dalam satuan S/m. Jika diberi medan listrik $E = \begin{pmatrix} 5 \\ 0 \end{pmatrix}$ V/m, rapat arusnya adalah $J = \sigma E = \begin{pmatrix} 60 \\ 80 \end{pmatrix}$ A/m². Perhatikan pula hasil menarik saat $\rho_{xx} = 0$ namun $\rho_{xy} \neq 0$: determinan $\det(\rho) = \rho_{xy}^2$ tetap tak nol, sehingga $\rho$ tetap memiliki invers dengan $\sigma_{xx} = 0$.
+
+---
+
+## Latihan Soal
+
+### Soal 1 — Determinan dan Trace Dasar
+
+Diberikan dua matriks persegi:
+
+$$
+A = \begin{pmatrix} 5 & -2 \\ 3 & 4 \end{pmatrix}, \qquad B = \begin{pmatrix} 1 & 2 & 0 \\ -1 & 3 & 2 \\ 2 & 0 & 1 \end{pmatrix}
+$$
+
+Hitung $\operatorname{tr}(A)$, $\det(A)$, dan $\operatorname{tr}(B)$. Selanjutnya, hitung $\det(B)$ menggunakan Aturan Sarrus dan periksa kembali hasilnya dengan ekspansi kofaktor sepanjang baris pertama.
+
+### Soal 2 — Determinan OBE, Adjoin, dan Invers $3 \times 3$
+
+Diketahui matriks:
+
+$$
+K = \begin{pmatrix} 1 & 2 & 1 \\ 0 & 1 & 3 \\ 2 & 5 & 4 \end{pmatrix}
+$$
+
+1. Tentukan $\det(K)$ menggunakan Operasi Baris Elementer hingga terbentuk matriks segitiga atas.
+2. Hitung matriks adjoin $\operatorname{adj}(K)$ dan invers $K^{-1}$.
+3. Verifikasi hasil Anda dengan mengalikan $K K^{-1}$.
+
+### Soal 3 — Syarat Matriks Singular
+
+Tentukan semua nilai parameter $k$ agar matriks berikut bersifat singular ($\det(D) = 0$):
+
+$$
+D = \begin{pmatrix} k & 3 \\ 4 & k - 1 \end{pmatrix}
+$$
+
+Pilih salah satu nilai $k$ yang diperoleh, lalu tunjukkan dua vektor berbeda yang dipetakan oleh $D$ ke hasil yang sama. Jelaskan secara singkat mengapa invers $D^{-1}$ tidak dapat didefinisikan pada kondisi tersebut.
+
+### Soal 4 — Tensor Konduktivitas Ohmik dalam Medan Magnet
+
+Sebuah lapisan semikonduktor di dalam medan magnet tegak lurus memiliki matriks resistivitas:
+
+$$
+\rho = \begin{pmatrix} 6 & 8 \\ -8 & 6 \end{pmatrix} \times 10^{-2}
+$$
+
+dalam satuan Ω·m, yang memenuhi $E = \rho J$.
+
+1. Hitung $\det(\rho)$ dan $\operatorname{tr}(\rho)$, lalu nyatakan apakah $\rho$ nonsingular.
+2. Tentukan matriks adjoin $\operatorname{adj}(\rho)$ dan matriks konduktivitas $\sigma = \rho^{-1}$ beserta satuannya (S/m).
+3. Apabila medan listrik $E = \begin{pmatrix} 10 \\ 0 \end{pmatrix}$ V/m diberikan pada bahan, hitung vektor rapat arus $J = \sigma E$ dalam satuan A/m². Apakah arah arus sejajar dengan arah medan listrik?
+4. Misalkan hambatan longitudinal menghilang ($\rho_{xx} = 0$) sementara $\rho_{xy} = 8 \times 10^{-2}$ Ω·m tetap bertahan. Tunjukkan bahwa $\rho$ masih memiliki invers dan tentukan nilai komponen konduktivitas $\sigma_{xx}$.
