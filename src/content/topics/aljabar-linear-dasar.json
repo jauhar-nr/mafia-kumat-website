@@ -3,7 +3,7 @@
   "slug": "aljabar-linear-dasar",
   "track": "Matematika Esensial Fisika",
   "order": 1,
-  "coverImage": "",
+  "coverImage": "/media/22.png",
   "description": "Aljabar Linear Dasar mempelajari bahasa matriks, sistem persamaan linear, vektor, hingga nilai eigen yang menjadi tulang punggung pemodelan fisika modern. Pada kursus ini, seluruh topik difokuskan pada konsep yang esensial untuk fisika material — langsung dikaitkan dengan kasus nyata seperti matriks spin Pauli, efek Hall, struktur kisi kristal, hingga Hamiltonian sistem 2-keadaan. Pembuktian teorema abstrak yang terlalu formal tidak akan dibahas.",
   "authors": [
     "Yovan Fabiano Maitlen"
