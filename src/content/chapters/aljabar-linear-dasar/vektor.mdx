@@ -56,17 +56,17 @@ Saat sebuah partikel atau elektron bergerak menyusuri lintasan melengkung, arah 
 
 Dalam mekanika, vektor kecepatan $v$ selalu merupakan vektor tangen terhadap lintasan posisi partikel. Membagi vektor kecepatan dengan kelajuannya menghasilkan **vektor tangen satuan** $\hat{T} = v / \|v\|$.
 
-**Contoh 4.1.** Sebuah partikel bergerak pada lintasan melingkar berjari-jari 5 m di bidang $x$-$y$. Pada saat tertentu, posisi partikel adalah $r = \begin{pmatrix} 3 \\ 4 \\ 0 \end{pmatrix}$ m dan kecepatannya $v = \begin{pmatrix} -8 \\ 6 \\ 0 \end{pmatrix}$ m/s.
+**Contoh 4.1.** Sebuah partikel bergerak pada lintasan melingkar berjari-jari 5 m di bidang $x$-$y$. Pada saat tertentu, posisinya adalah $r = (3, 4, 0)^T$ m dan kecepatannya $v_t = (-8, 6, 0)^T$ m/s.
 
-Kelajuannya adalah $\|v\| = \sqrt{(-8)^2 + 6^2 + 0^2} = 10$ m/s, sehingga vektor tangen satuannya:
+Kelajuannya adalah $\|v_t\| = \sqrt{(-8)^2 + 6^2 + 0^2} = 10$ m/s, sehingga vektor tangen satuannya:
 
 $$
-\hat{T} = \frac{v}{\|v\|} = \begin{pmatrix} -0{,}8 \\ 0{,}6 \\ 0 \end{pmatrix} = -0{,}8\hat{i} + 0{,}6\hat{j}
+\hat{T} = \frac{v_t}{\|v_t\|} = \begin{pmatrix} -0{,}8 \\ 0{,}6 \\ 0 \end{pmatrix} = -0{,}8\hat{i} + 0{,}6\hat{j}
 $$
 
 ---
 
-## 2. Hasil Kali Titik (*Dot Product*) dan Usaha Mekanis
+## 2. Hasil Kali Titik (*Dot Product*) dan Proyeksi Vektor
 
 **Hasil kali titik** antara dua vektor $u$ dan $v$ menghasilkan sebuah **bilangan skalar**, yang dapat dihitung lewat perkalian matriks transpos $u^T v$ maupun lewat sudut apit $\theta$ di antara keduanya:
 
@@ -74,19 +74,52 @@ $$
 u \cdot v = u_x v_x + u_y v_y + u_z v_z = \|u\|\|v\|\cos\theta
 $$
 
-**Makna geometris:** hasil kali titik mengukur seberapa besar dua vektor saling searah. Dari definisi di atas langsung diperoleh tiga kegunaan utama:
+**Makna geometris:** hasil kali titik mengukur seberapa besar dua vektor saling searah. Dari definisi tersebut diperoleh sudut apit $\cos\theta = \frac{u \cdot v}{\|u\|\|v\|}$ serta syarat **ortogonalitas (tegak lurus)**: dua vektor tak nol saling tegak lurus jika dan hanya jika $u \cdot v = 0$.
 
-1. **Sudut antarvektor:** $\cos\theta = \frac{u \cdot v}{\|u\|\|v\|}$.
-2. **Syarat ortogonalitas (tegak lurus):** dua vektor tak nol saling tegak lurus jika dan hanya jika $u \cdot v = 0$.
-3. **Proyeksi vektor:** komponen vektor $u$ yang jatuh sejajar arah vektor $v$ adalah:
+> **Catatan:** Berbeda dengan bilangan real, syarat $u \cdot v = 0$ tidak berarti salah satu vektornya bernilai nol. Misalnya $r = (3, 4, 0)^T$ dan vektor tangen $v_t = (-8, 6, 0)^T$ pada Contoh 4.1 keduanya tak nol, namun $r \cdot v_t = -24 + 24 = 0$ karena jari-jari lingkaran selalu tegak lurus terhadap garis singgungnya.
+
+### 2.1 Proyeksi Skalar, Proyeksi Vektor, dan Dekomposisi Ortogonal
+
+Bayangkan kita menjatuhkan bayangan tegak lurus dari vektor $u$ ke garis yang dibentuk oleh vektor acuan tak nol $v$. Dalam aljabar linear, bayangan tersebut dibedakan menjadi dua besaran:
+
+1. **Proyeksi skalar (komponen skalar)** dari $u$ pada $v$, menghasilkan **bilangan bertanda**:
 
 $$
-\operatorname{proj}_v(u) = \frac{u \cdot v}{\|v\|^2} v
+\operatorname{comp}_v(u) = \|u\|\cos\theta = \frac{u \cdot v}{\|v\|} = u \cdot \hat{v}
 $$
 
-> **Catatan:** Berbeda dengan bilangan real, syarat $u \cdot v = 0$ tidak berarti salah satu vektornya bernilai nol. Misalnya $r = (3, 4, 0)^T$ dan vektor tangen $v = (-8, 6, 0)^T$ pada Contoh 4.1 keduanya tak nol, namun $r \cdot v = -24 + 24 = 0$ karena jari-jari lingkaran selalu tegak lurus terhadap garis singgungnya.
+Tandanya menyimpan informasi arah: positif jika sudut $\theta < 90^\circ$ (bayangan searah $v$), nol jika $\theta = 90^\circ$, dan negatif jika $\theta > 90^\circ$ (bayangan berlawanan arah $v$).
 
-### Aplikasi Fisika: Usaha Mekanis
+2. **Proyeksi vektor** dari $u$ pada $v$, diperoleh dengan mengalikan proyeksi skalar tersebut oleh vektor satuan $\hat{v} = v / \|v\|$:
+
+$$
+\operatorname{proj}_v(u) = \operatorname{comp}_v(u)\,\hat{v} = \left(\frac{u \cdot v}{\|v\|^2}\right) v = \left(\frac{u \cdot v}{v \cdot v}\right) v
+$$
+
+Hasilnya berupa **vektor** yang selalu terletak sejajar garis arah $v$.
+
+3. **Dekomposisi ortogonal (penguraian sejajar dan tegak lurus):** setiap vektor $u$ selalu dapat dipecah menjadi jumlah komponen yang sejajar dengan $v$ dan komponen yang tegak lurus terhadap $v$:
+
+$$
+u = u_\parallel + u_\perp, \qquad u_\parallel = \operatorname{proj}_v(u), \qquad u_\perp = u - u_\parallel
+$$
+
+Komponen sisa $u_\perp$ dijamin selalu tegak lurus terhadap $v$ ($u_\perp \cdot v = 0$) dan memenuhi teorema Pythagoras $\|u\|^2 = \|u_\parallel\|^2 + \|u_\perp\|^2$.
+
+> **Catatan:** Perhatikan dua kesalahan paling sering saat menghitung proyeksi: penyebut pada rumus $\operatorname{proj}_v(u)$ adalah $\|v\|^2$ (bukan $\|v\|$), dan operasi proyeksi tidak simetris ($\operatorname{proj}_v(u) \neq \operatorname{proj}_u(v)$). Untuk $u = (3, 1)^T$ dan $v = (2, 0)^T$, diperoleh $\operatorname{proj}_v(u) = (3, 0)^T$, sedangkan $\operatorname{proj}_u(v) = (1{,}8, 0{,}6)^T$.
+
+**Contoh 4.2.** Uraikan vektor $u = (5, 2, 3)^T$ menjadi komponen sejajar dan tegak lurus terhadap $v = (2, 1, 2)^T$.
+
+Hitung terlebih dahulu $u \cdot v = (5)(2) + (2)(1) + (3)(2) = 18$ serta $\|v\| = \sqrt{2^2 + 1^2 + 2^2} = 3$ (sehingga $\|v\|^2 = 9$). Proyeksi skalarnya adalah $\operatorname{comp}_v(u) = \frac{18}{3} = 6$, sedangkan proyeksi vektor dan komponen tegak lurusnya:
+
+$$
+u_\parallel = \operatorname{proj}_v(u) = \frac{18}{9}\begin{pmatrix} 2 \\ 1 \\ 2 \end{pmatrix} = \begin{pmatrix} 4 \\ 2 \\ 4 \end{pmatrix}, \qquad
+u_\perp = u - u_\parallel = \begin{pmatrix} 5 \\ 2 \\ 3 \end{pmatrix} - \begin{pmatrix} 4 \\ 2 \\ 4 \end{pmatrix} = \begin{pmatrix} 1 \\ 0 \\ -1 \end{pmatrix}
+$$
+
+Pemeriksaan ortogonalitas: $u_\perp \cdot v = (1)(2) + (0)(1) + (-1)(2) = 0$.
+
+### 2.2 Aplikasi Fisika: Usaha Mekanis
 
 Usaha $W$ yang dilakukan gaya konstan $F$ sepanjang perpindahan $s$ didefinisikan sebagai hasil kali titik keduanya:
 
@@ -94,17 +127,18 @@ $$
 W = F \cdot s = \|F\|\|s\|\cos\theta
 $$
 
-Hanya komponen gaya yang sejajar dengan arah perpindahan ($\|F\|\cos\theta$) yang menyumbang usaha. Apabila gaya selalu tegak lurus terhadap perpindahan ($\theta = 90^\circ$), usahanya tepat nol. Prinsip serupa muncul pada disipasi panas Joule $J \cdot E$ di efek Hall (Bab 3).
+Melalui dekomposisi ortogonal $F = F_\parallel + F_\perp$ terhadap arah $s$, tampak langsung bahwa seluruh usaha hanya disumbangkan oleh komponen gaya yang sejajar perpindahan ($W = F_\parallel \cdot s$), sedangkan komponen tegak lurus $F_\perp$ tidak melakukan usaha ($F_\perp \cdot s = 0$). Prinsip serupa muncul pada disipasi panas Joule $J \cdot E$ di efek Hall (Bab 3).
 
-**Contoh 4.2.** Sebuah balok ditarik gaya tetap $F = \begin{pmatrix} 12 \\ 5 \\ 0 \end{pmatrix}$ N sehingga berpindah sebesar $s = \begin{pmatrix} 4 \\ 3 \\ 0 \end{pmatrix}$ m.
+**Contoh 4.3.** Sebuah balok ditarik gaya tetap $F = (12, 5, 0)^T$ N sehingga berpindah sebesar $s = (4, 3, 0)^T$ m.
 
-Usaha yang dilakukan adalah $W = (12)(4) + (5)(3) = 48 + 15 = 63$ J. Dengan $\|F\| = 13$ N dan $\|s\| = 5$ m, sudut antara gaya dan perpindahan memenuhi $\cos\theta = \frac{63}{65}$, yaitu $\theta \approx 14{,}25^\circ$. Komponen vektor gaya yang searah perpindahan adalah:
+Usaha yang dilakukan adalah $W = (12)(4) + (5)(3) = 63$ J. Dengan $\|F\| = 13$ N dan $\|s\| = 5$ m, sudut antara gaya dan perpindahan memenuhi $\cos\theta = \frac{63}{65}$ ($\theta \approx 14{,}25^\circ$). Proyeksi skalarnya adalah $\operatorname{comp}_s(F) = \frac{63}{5} = 12{,}6$ N, dengan uraian vektor:
 
 $$
-\operatorname{proj}_s(F) = \frac{63}{25}\begin{pmatrix} 4 \\ 3 \\ 0 \end{pmatrix} = \begin{pmatrix} 10{,}08 \\ 7{,}56 \\ 0 \end{pmatrix}
+F_\parallel = \frac{63}{25}\begin{pmatrix} 4 \\ 3 \\ 0 \end{pmatrix} = \begin{pmatrix} 10{,}08 \\ 7{,}56 \\ 0 \end{pmatrix}, \qquad
+F_\perp = F - F_\parallel = \begin{pmatrix} 1{,}92 \\ -2{,}56 \\ 0 \end{pmatrix}
 $$
 
-dalam satuan N.
+dalam satuan N. Terbukti $F_\perp \cdot s = (1{,}92)(4) + (-2{,}56)(3) = 0$ J, sedangkan $F_\parallel \cdot s = 40{,}32 + 22{,}68 = 63$ J.
 
 ---
 
@@ -145,7 +179,7 @@ $$
 
 Karena $v \times B$ selalu tegak lurus terhadap $v$, laju usaha gaya magnetik selalu bernilai $F \cdot v = 0$. Artinya, medan magnet hanya membelokkan lintasan muatan tanpa mengubah kelajuan maupun energi kinetiknya.
 
-**Contoh 4.3.** Muatan $q = 2 \times 10^{-6}$ C bergerak dengan kecepatan $v = \begin{pmatrix} 3 \\ 1 \\ 0 \end{pmatrix} \times 10^4$ m/s dalam medan magnet $B = \begin{pmatrix} 0 \\ 2 \\ 4 \end{pmatrix}$ T.
+**Contoh 4.4.** Muatan $q = 2 \times 10^{-6}$ C bergerak dengan kecepatan $v = (3, 1, 0)^T \times 10^4$ m/s dalam medan magnet $B = (0, 2, 4)^T$ T.
 
 Hasil kali silangnya:
 
@@ -153,7 +187,7 @@ $$
 v \times B = \det\begin{pmatrix} \hat{i} & \hat{j} & \hat{k} \\ 3 & 1 & 0 \\ 0 & 2 & 4 \end{pmatrix} \times 10^4 = \begin{pmatrix} 4 \\ -12 \\ 6 \end{pmatrix} \times 10^4
 $$
 
-dalam satuan m·T/s. Gaya Lorentz yang bekerja adalah $F = q(v \times B) = \begin{pmatrix} 0{,}08 \\ -0{,}24 \\ 0{,}12 \end{pmatrix}$ N, dengan besar $\|F\| = 0{,}02\sqrt{16 + 144 + 36} = 0{,}28$ N.
+dalam satuan m·T/s. Gaya Lorentz yang bekerja adalah $F = q(v \times B) = (0{,}08, -0{,}24, 0{,}12)^T$ N, dengan besar $\|F\| = 0{,}02\sqrt{16 + 144 + 36} = 0{,}28$ N.
 
 ---
 
@@ -206,7 +240,7 @@ $$
 L_M = \frac{a}{2\sin(\theta/2)}
 $$
 
-**Contoh 4.4.** Pada grafena dua lapis terpuntir dengan $a = 0{,}246$ nm dan sudut ajaib (*magic angle*) $\theta = 1{,}1^\circ$, nilai $2\sin(0{,}55^\circ) \approx 0{,}0192$. Periode pola moiré di ruang nyata melonjak menjadi:
+**Contoh 4.5.** Pada grafena dua lapis terpuntir dengan $a = 0{,}246$ nm dan sudut ajaib (*magic angle*) $\theta = 1{,}1^\circ$, nilai $2\sin(0{,}55^\circ) \approx 0{,}0192$. Periode pola moiré di ruang nyata melonjak menjadi:
 
 $$
 L_M = \frac{0{,}246}{0{,}0192} \approx 12{,}81
@@ -220,19 +254,24 @@ dalam satuan nm, lebih dari 52 kali jarak antaratom aslinya. Sebaliknya, daerah 
 
 ### Soal 1 — Operasi Dasar, Norma, dan Vektor Tangen
 
-Diberikan dua vektor $u = \begin{pmatrix} 2 \\ -1 \\ 2 \end{pmatrix}$ dan $v = \begin{pmatrix} 4 \\ 3 \\ 0 \end{pmatrix}$.
+Diberikan dua vektor:
+
+$$
+u = \begin{pmatrix} 2 \\ -1 \\ 2 \end{pmatrix}, \qquad
+v = \begin{pmatrix} 4 \\ 3 \\ 0 \end{pmatrix}
+$$
 
 1. Hitung $u + v$, $3u - v$, panjang $\|u\|$ dan $\|v\|$, serta vektor satuan $\hat{u}$.
-2. Sebuah partikel bergerak melingkar pada bidang $x$-$y$. Pada suatu saat, vektor posisinya $r = \begin{pmatrix} 6 \\ -8 \\ 0 \end{pmatrix}$ cm dan kecepatan tangensialnya $v_t = \begin{pmatrix} 4 \\ 3 \\ 0 \end{pmatrix}$ cm/s. Tentukan vektor tangen satuan $\hat{T}$ dan buktikan bahwa $r$ tegak lurus terhadap $v_t$.
+2. Sebuah partikel bergerak melingkar pada bidang $x$-$y$. Pada suatu saat, vektor posisinya $r = (6, -8, 0)^T$ cm dan kecepatan tangensialnya $v_t = (4, 3, 0)^T$ cm/s. Tentukan vektor tangen satuan $\hat{T}$ dan buktikan bahwa $r$ tegak lurus terhadap $v_t$.
 
-### Soal 2 — Hasil Kali Titik, Usaha, dan Sudut Ikatan Kristal
+### Soal 2 — Hasil Kali Titik, Proyeksi, Usaha, dan Sudut Ikatan Kristal
 
-1. Sebuah gaya konstan $F = \begin{pmatrix} 10 \\ -4 \\ 2 \end{pmatrix}$ N memindahkan benda sejauh $s = \begin{pmatrix} 3 \\ 4 \\ 0 \end{pmatrix}$ m. Hitung usaha $W = F \cdot s$ (dalam J) dan vektor proyeksi gaya $\operatorname{proj}_s(F)$ pada arah perpindahan.
-2. Pada kristal silikon dan intan, arah dua ikatan atom tetangga terdekat dinyatakan oleh vektor $d_1 = \begin{pmatrix} 1 \\ 1 \\ 1 \end{pmatrix}$ dan $d_2 = \begin{pmatrix} 1 \\ -1 \\ -1 \end{pmatrix}$. Gunakan hasil kali titik untuk menghitung sudut ikatan tetrahedral di antara keduanya.
+1. Sebuah gaya konstan $F = (10, -4, 2)^T$ N memindahkan benda sejauh $s = (3, 4, 0)^T$ m. Hitung usaha $W = F \cdot s$ (dalam J), proyeksi skalar $\operatorname{comp}_s(F)$, proyeksi vektor $F_\parallel = \operatorname{proj}_s(F)$, dan komponen tegak lurus $F_\perp = F - F_\parallel$, lalu buktikan bahwa $F_\perp \cdot s = 0$.
+2. Pada kristal silikon dan intan, arah dua ikatan atom tetangga terdekat dinyatakan oleh vektor $d_1 = (1, 1, 1)^T$ dan $d_2 = (1, -1, -1)^T$. Gunakan hasil kali titik untuk menghitung sudut ikatan tetrahedral di antara keduanya.
 
 ### Soal 3 — Hasil Kali Silang dan Volume Sel Primitif BCC
 
-1. Untuk $p = \begin{pmatrix} 2 \\ -1 \\ 3 \end{pmatrix}$ dan $q = \begin{pmatrix} 1 \\ 2 \\ -2 \end{pmatrix}$, hitung $p \times q$, tunjukkan bahwa $q \times p = -(p \times q)$, dan periksa bahwa $p \times q$ tegak lurus terhadap $p$ maupun $q$.
+1. Untuk $p = (2, -1, 3)^T$ dan $q = (1, 2, -2)^T$, hitung $p \times q$, tunjukkan bahwa $q \times p = -(p \times q)$, dan periksa bahwa $p \times q$ tegak lurus terhadap $p$ maupun $q$.
 2. Kristal logam berstruktur kubus berpusat badan (BCC) dengan konstanta kisi $a$ memiliki tiga vektor basis primitif:
 
 $$
@@ -245,7 +284,13 @@ Gunakan hasil kali tripel skalar $V = |a_1 \cdot (a_2 \times a_3)|$ untuk membuk
 
 ### Soal 4 — Kisi Timbal Balik dan Superkisi Moiré 2D
 
-Sebuah lembaran material dua dimensi berkisi persegi dengan jarak antaratom $a = 0{,}40$ nm memiliki vektor basis $a_1 = a\begin{pmatrix} 1 \\ 0 \\ 0 \end{pmatrix}$, $a_2 = a\begin{pmatrix} 0 \\ 1 \\ 0 \end{pmatrix}$, dan vektor bantu tegak lurus $a_3 = \begin{pmatrix} 0 \\ 0 \\ 1 \end{pmatrix}$.
+Sebuah lembaran material dua dimensi berkisi persegi dengan jarak antaratom $a = 0{,}40$ nm memiliki vektor basis:
+
+$$
+a_1 = a\begin{pmatrix} 1 \\ 0 \\ 0 \end{pmatrix}, \qquad
+a_2 = a\begin{pmatrix} 0 \\ 1 \\ 0 \end{pmatrix}, \qquad
+a_3 = \begin{pmatrix} 0 \\ 0 \\ 1 \end{pmatrix}
+$$
 
 1. Hitung vektor basis kisi timbal balik $b_1$ dan $b_2$, tentukan panjang $\|b_1\|$, lalu verifikasi bahwa $a_1 \cdot b_1 = 2\pi$ dan $a_1 \cdot b_2 = 0$.
 2. Dua lembaran identik tersebut ditumpuk dan dipuntir dengan sudut $\theta = 2^\circ$. Gunakan hubungan $g_M = b' - b$ untuk menghitung rasio $\|g_M\| / \|b\|$ dan periode superkisi moiré $L_M$ dalam satuan nm.
