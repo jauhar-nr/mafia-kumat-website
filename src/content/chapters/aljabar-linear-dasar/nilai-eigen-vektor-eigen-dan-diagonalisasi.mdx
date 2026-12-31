@@ -8,42 +8,45 @@ description: Pada bab ini dibahas nilai eigen, vektor eigen, persamaan karakteri
 
 ## 1. Definisi dan Makna Geometris
 
-Ketika sebuah matriks persegi $A$ bekerja pada sebarang vektor $x$, arah vektor $Ax$ umumnya menyimpang dari arah $x$. Namun, bagi hampir semua matriks di fisika, terdapat arah-arah istimewa yang tetap segaris setelah dikenai $A$.
+Apabila matriks persegi $A$ dikenakan pada sebarang vektor $x$, vektor keluaran $Ax$ umumnya berubah panjang sekaligus menyimpang arahnya. Namun, bagi transformasi fisika terdapat vektor-vektor khusus yang arah garis kerjanya tetap terjaga.
 
-Suatu vektor tak nol $v$ disebut **vektor eigen** (*eigenvector*) dari matriks persegi $A$ dengan **nilai eigen** (*eigenvalue*) $\lambda$ apabila memenuhi:
+Suatu vektor **tak nol** $v \neq 0$ disebut **vektor eigen** (*eigenvector*) dari matriks persegi $A$ dengan **nilai eigen** (*eigenvalue*) skalar $\lambda$ apabila memenuhi:
 
 $$
-Av = \lambda v, \qquad v \neq 0
+Av = \lambda v
 $$
 
-Secara geometris, $A$ tidak memutar vektor eigen $v$ keluar dari garis kerjanya, melainkan hanya mengubah skalanya sebesar $\lambda$: memanjangkan jika $|\lambda| > 1$, memendekkan jika $|\lambda| < 1$, dan membalik arah jika $\lambda < 0$.
+Secara geometris, aksi matriks $A$ pada vektor eigen $v$ semata-mata berupa penskalaan sepanjang garis yang sama: $|\lambda| > 1$ meregangkan, $|\lambda| < 1$ memampatkan, $\lambda < 0$ membalik arah $180^\circ$, dan $\lambda = 1$ membiarkan vektor diam di tempat.
 
 ---
 
 ## 2. Persamaan Karakteristik
 
-Untuk mencari $\lambda$ dan $v$, pindahkan seluruh suku ke ruas kiri dengan memanfaatkan matriks identitas $I$:
+Menuliskan ulang $Av = \lambda v$ memakai matriks identitas $I$ menghasilkan sistem persamaan linear homogen:
 
 $$
 (A - \lambda I)v = 0
 $$
 
-Karena kita mensyaratkan $v \neq 0$, matriks $(A - \lambda I)$ harus bersifat **singular** (Bab 3). Syarat ini melahirkan **persamaan karakteristik**:
+Agar persamaan tersebut memiliki solusi tak nol ($v \neq 0$), matriks $(A - \lambda I)$ harus bersifat **singular** (Bab 3). Syarat ini melahirkan **persamaan karakteristik**:
 
 $$
 \det(A - \lambda I) = 0
 $$
 
-Akar-akar polinomial karakteristik ini adalah seluruh nilai eigen $\lambda$, dan untuk setiap $\lambda$ yang diperoleh, vektor eigennya dicari dengan menyelesaikan sistem linear $(A - \lambda I)v = 0$.
+Prosedur pengerjaannya terdiri dari dua langkah:
 
-Sebagai alat periksa cepat setelah menghitung nilai eigen, dua sifat invarian berikut selalu berlaku untuk setiap matriks $n \times n$:
+1. Selesaikan $\det(A - \lambda I) = 0$ untuk memperoleh seluruh nilai eigen $\lambda$.
+2. Substitusikan setiap nilai eigen tersebut ke $(A - \lambda I)v = 0$ untuk mencari vektor eigen $v \neq 0$.
+
+Sebagai alat periksa cepat, jumlah seluruh nilai eigen selalu sama dengan trace matriks, dan hasil kalinya selalu sama dengan determinannya. Untuk matriks $2 \times 2$:
 
 $$
-\lambda_1 + \lambda_2 + \dots + \lambda_n = \operatorname{tr}(A), \qquad
-\lambda_1 \lambda_2 \cdots \lambda_n = \det(A)
+\lambda_1 + \lambda_2 = \operatorname{tr}(A), \qquad
+\lambda_1 \lambda_2 = \det(A)
 $$
 
-Khusus untuk matriks $2 \times 2$, persamaan karakteristiknya langsung berbentuk $\lambda^2 - \operatorname{tr}(A)\lambda + \det(A) = 0$.
+sehingga persamaan karakteristiknya langsung berbentuk $\lambda^2 - \operatorname{tr}(A)\lambda + \det(A) = 0$. Pola yang sama berlaku untuk matriks $3 \times 3$, yakni $\lambda_1 + \lambda_2 + \lambda_3 = \operatorname{tr}(A)$ dan $\lambda_1\lambda_2\lambda_3 = \det(A)$.
 
 **Contoh 6.1.** Tentukan nilai eigen dan vektor eigen matriks dari Contoh 5.3 di Bab 5:
 
@@ -57,9 +60,7 @@ $$
 \det(A - \lambda I) = (2 - \lambda)^2 - 1 = \lambda^2 - 4\lambda + 3 = (\lambda - 3)(\lambda - 1) = 0
 $$
 
-Diperoleh dua nilai eigen: $\lambda_1 = 3$ dan $\lambda_2 = 1$ (cocok: $3 + 1 = 4$ dan $3 \times 1 = 3$).
-
-Substitusi $\lambda_1 = 3$ ke $(A - 3I)v = 0$ menghasilkan $-v_x - v_y = 0$, sehingga $v_y = -v_x$ dan vektor eigennya $v_1 = (1, -1)^T$. Substitusi $\lambda_2 = 1$ ke $(A - I)v = 0$ menghasilkan $v_x - v_y = 0$, sehingga $v_2 = (1, 1)^T$.
+Diperoleh $\lambda_1 = 3$ dan $\lambda_2 = 1$ (cocok: $3 + 1 = 4$ dan $3 \cdot 1 = 3$). Substitusi $\lambda_1 = 3$ ke $(A - 3I)v = 0$ memberi $v_y = -v_x$, sehingga $v_1 = (1, -1)^T$. Substitusi $\lambda_2 = 1$ ke $(A - I)v = 0$ memberi $v_y = v_x$, sehingga $v_2 = (1, 1)^T$.
 
 **Contoh 6.2.** Tentukan nilai eigen dan vektor eigen matriks $3 \times 3$ berikut:
 
@@ -67,13 +68,13 @@ $$
 B = \begin{pmatrix} 1 & 0 & 0 \\ 0 & 3 & 1 \\ 0 & 1 & 3 \end{pmatrix}
 $$
 
-Ekspansi kofaktor sepanjang baris pertama memberikan:
+Ekspansi kofaktor sepanjang baris pertama menghasilkan:
 
 $$
 \det(B - \lambda I) = (1 - \lambda)\bigl[(3 - \lambda)^2 - 1\bigr] = (1 - \lambda)(\lambda - 4)(\lambda - 2) = 0
 $$
 
-Ketiga nilai eigennya adalah $\lambda_1 = 1$, $\lambda_2 = 2$, dan $\lambda_3 = 4$ (cocok: $1+2+4 = 7 = \operatorname{tr}(B)$ dan $1 \times 2 \times 4 = 8 = \det(B)$). Menyelesaikan $(B - \lambda I)v = 0$ untuk tiap nilai eigen menghasilkan:
+Ketiga nilai eigennya adalah $\lambda_1 = 1$, $\lambda_2 = 2$, dan $\lambda_3 = 4$ (terverifikasi: $1 + 2 + 4 = 7 = \operatorname{tr}(B)$ dan $1 \cdot 2 \cdot 4 = 8 = \det(B)$). Menyelesaikan $(B - \lambda I)v = 0$ untuk tiap nilai eigen menghasilkan:
 
 $$
 v_1 = \begin{pmatrix} 1 \\ 0 \\ 0 \end{pmatrix}, \qquad
@@ -81,40 +82,46 @@ v_2 = \begin{pmatrix} 0 \\ 1 \\ -1 \end{pmatrix}, \qquad
 v_3 = \begin{pmatrix} 0 \\ 1 \\ 1 \end{pmatrix}
 $$
 
-> **Catatan:** Tiga hal penting yang sering disalahpahami: (1) vektor nol $v = 0$ tidak pernah dihitung sebagai vektor eigen, sedangkan kelipatan tak nol $cv$ dari suatu vektor eigen tetap merupakan vektor eigen yang sah; (2) nilai eigen boleh bernilai $\lambda = 0$, dan ini terjadi tepat ketika matriks bersifat singular ($\det(A) = 0$); (3) matriks real bisa tidak memiliki nilai eigen real, misalnya rotasi $90^\circ$ yang tidak menyisakan satu garis pun pada arah asalnya.
+> **Catatan:** Tiga hal yang sering disalahpahami: (1) vektor nol $v = 0$ tidak pernah dihitung sebagai vektor eigen, sedangkan kelipatan tak nol $cv$ dari vektor eigen tetap merupakan vektor eigen yang sah; (2) nilai eigen boleh bernilai $\lambda = 0$, dan ini muncul tepat ketika matriks bersifat singular ($\det(A) = 0$); (3) matriks real bisa tanpa nilai eigen real, misalnya rotasi $90^\circ$ ($\lambda^2 + 1 = 0$) yang tidak menyisakan satu garis real pun pada arah asalnya.
 
 ---
 
 ## 3. Diagonalisasi dan Matriks Simetris Real
 
-Apabila matriks $A$ berukuran $n \times n$ memiliki $n$ vektor eigen bebas linear, kita dapat menyusunnya sebagai kolom-kolom matriks $P$ untuk mengubah $A$ menjadi matriks diagonal $D$ yang diagonal utamanya memuat seluruh nilai eigen:
+Apabila matriks $A$ berukuran $2 \times 2$ memiliki dua vektor eigen bebas linear $v_1, v_2$, susun keduanya sebagai kolom matriks $P$ untuk memperoleh **diagonalisasi matriks**:
 
 $$
-P^{-1} A P = D \iff A = P D P^{-1}
+P^{-1} A P = D, \qquad A = P D P^{-1}, \qquad D = \begin{pmatrix} \lambda_1 & 0 \\ 0 & \lambda_2 \end{pmatrix}
 $$
 
-Bentuk diagonal sangat menyederhanakan perpangkatan matriks, karena $A^k = P D^k P^{-1}$ cukup memangkatkan entri diagonalnya saja.
+Bentuk yang sama berlaku untuk matriks $3 \times 3$. Kegunaan langsungnya adalah menghitung pangkat tinggi matriks secara cepat melalui $A^k = P D^k P^{-1}$ dengan cukup memangkatkan elemen diagonalnya saja.
 
-Dalam fisika, operator besaran terukur paling sering berupa **matriks simetris real** ($A^T = A$). Matriks jenis ini dijamin oleh **Teorema Spektral** memiliki tiga sifat istimewa:
+Dalam fisika, operator besaran terukur paling sering berupa **matriks simetris real** ($A^T = A$). Matriks jenis ini selalu memenuhi tiga sifat praktis:
 
-1. Seluruh nilai eigennya selalu bernilai real.
-2. Vektor eigen untuk nilai eigen berbeda selalu saling ortogonal ($v_i \cdot v_j = 0$).
-3. Dengan menormalisasi seluruh vektor eigen menjadi kolom matriks ortogonal $Q$, diagonalisasi cukup memakai transpos tanpa menghitung invers:
+1. Seluruh nilai eigennya bernilai real.
+2. Vektor eigen untuk nilai eigen yang berbeda selalu saling tegak lurus ($v_1 \cdot v_2 = 0$).
+3. Dengan menormalisasi vektor-vektor eigennya menjadi kolom matriks ortogonal $Q$ (Bab 5), diagonalisasi cukup memakai transpos tanpa menghitung invers.
+
+Hubungan diagonalisasi ortogonal tersebut ditulis sebagai:
 
 $$
 Q^T A Q = D, \qquad A = Q D Q^T
 $$
 
-(Di mekanika kuantum dengan entri kompleks, padanan matriks simetris real adalah **matriks Hermitian** $H^\dagger = H$, yang nilai eigennya juga dijamin real.)
+Pada mekanika kuantum dengan entri bilangan kompleks, padanan matriks simetris real adalah **matriks Hermitian** ($H^\dagger = H$), yang juga selalu menjamin nilai eigen real bagi besaran terukur seperti energi.
 
-**Contoh 6.3.** Dari Contoh 6.1, matriks $A$ bersifat simetris. Menormalisasi $v_1 = (1, -1)^T$ dan $v_2 = (1, 1)^T$ menghasilkan matriks ortogonal $Q$ dan bentuk diagonal $D$:
+**Contoh 6.3.** Dari Contoh 6.1, menormalisasi $v_1 = (1, -1)^T$ dan $v_2 = (1, 1)^T$ menghasilkan matriks ortogonal $Q$ dan bentuk diagonal $D$:
 
 $$
 Q = \frac{1}{\sqrt{2}}\begin{pmatrix} 1 & 1 \\ -1 & 1 \end{pmatrix}, \qquad
 Q^T A Q = \begin{pmatrix} 3 & 0 \\ 0 & 1 \end{pmatrix} = D
 $$
 
-Hasil ini tepat mengembalikan matriks regangan diagonal awal yang kita putar pada Contoh 5.3 di Bab 5.
+Hasil ini tepat mengembalikan matriks diagonal awal dari Contoh 5.3 di Bab 5. Memangkatkan elemen diagonal $D$ langsung memberikan $A^3$:
+
+$$
+A^3 = Q D^3 Q^T = \frac{1}{2}\begin{pmatrix} 1 & 1 \\ -1 & 1 \end{pmatrix}\begin{pmatrix} 27 & 0 \\ 0 & 1 \end{pmatrix}\begin{pmatrix} 1 & -1 \\ 1 & 1 \end{pmatrix} = \begin{pmatrix} 14 & -13 \\ -13 & 14 \end{pmatrix}
+$$
 
 ---
 
@@ -122,31 +129,31 @@ Hasil ini tepat mengembalikan matriks regangan diagonal awal yang kita putar pad
 
 ### 4.1 Persamaan Schrödinger dalam Representasi Matriks
 
-Dalam mekanika kuantum, persamaan Schrödinger tak bergantung waktu $\hat{H}\psi = E\psi$ adalah persamaan nilai eigen. Apabila keadaan elektron pada molekul atau kristal ditulis pada basis situs atom diskret, persamaan tersebut mengambil bentuk matriks langsung:
+Persamaan Schrödinger tak bergantung waktu $\hat{H}\psi = E\psi$ pada hakikatnya adalah persamaan nilai eigen. Ketika elektron berada pada molekul atau kristal dengan posisi atom diskret, operator energi berbentuk **matriks Hamiltonian** $H$ dan persamaan Schrödinger ditulis langsung sebagai:
 
 $$
 H c = E c
 $$
 
-Di sini, $H$ adalah **matriks Hamiltonian** (operator energi), nilai eigen $E$ menyatakan **tingkat energi terkuantisasi** yang diperbolehkan, dan vektor eigen ternormalisasi $c$ menyatakan **keadaan eigen** elektron (dengan $|c_i|^2$ menyatakan peluang menemukan elektron di situs ke-$i$).
+Di sini, nilai eigen $E$ menyatakan **tingkat energi terkuantisasi** yang diperbolehkan, sedangkan vektor eigen ternormalisasi $c = (c_1, c_2)^T$ (memenuhi $|c_1|^2 + |c_2|^2 = 1$) menentukan peluang $|c_1|^2$ dan $|c_2|^2$ menemukan elektron di masing-masing situs atom.
 
-Tinjau dua situs atom identik (atau dua titik kuantum berdekatan) berenergi $\varepsilon_0$ yang terhubung oleh lompatan terowongan kuantum sebesar $-t$ ($t > 0$):
+Tinjau dua situs atom identik berenergi lokal $\varepsilon_0$ yang terhubung amplitudo terowongan kuantum $-t$ ($t > 0$):
 
 $$
 H = \begin{pmatrix} \varepsilon_0 & -t \\ -t & \varepsilon_0 \end{pmatrix}
 $$
 
-Persamaan karakteristiknya $(\varepsilon_0 - E)^2 - t^2 = 0$ memecah energi tunggal $\varepsilon_0$ menjadi dua tingkat energi dengan celah $\Delta E = 2t$:
+Persamaan karakteristik $(\varepsilon_0 - E)^2 - t^2 = 0$ memecah tingkat energi tunggal $\varepsilon_0$ menjadi dua tingkat berjarak $\Delta E = 2t$:
 
 $$
-E_- = \varepsilon_0 - t, \qquad c_- = \frac{1}{\sqrt{2}}\begin{pmatrix} 1 \\ 1 \end{pmatrix} \quad (\text{simetris / ikatan})
+E_- = \varepsilon_0 - t, \qquad c_- = \frac{1}{\sqrt{2}}\begin{pmatrix} 1 \\ 1 \end{pmatrix}
 $$
 
 $$
-E_+ = \varepsilon_0 + t, \qquad c_+ = \frac{1}{\sqrt{2}}\begin{pmatrix} 1 \\ -1 \end{pmatrix} \quad (\text{antisimetris / anti-ikatan})
+E_+ = \varepsilon_0 + t, \qquad c_+ = \frac{1}{\sqrt{2}}\begin{pmatrix} 1 \\ -1 \end{pmatrix}
 $$
 
-Penurunan energi keadaan dasar sebesar $t$ inilah mekanisme kuantum yang menjelaskan terbentuknya ikatan kovalen antaratom.
+Keadaan dasar simetris $c_-$ (*bonding*) menurunkan energi total sebesar $t$ dan menjelaskan terbentuknya ikatan kovalen, sedangkan keadaan tereksitasi antisimetris $c_+$ (*antibonding*) menaikkan energi sebesar $t$.
 
 **Contoh 6.4.** Dua titik kuantum terkopel di bawah medan listrik luar memiliki matriks Hamiltonian (dalam satuan meV):
 
@@ -154,26 +161,24 @@ $$
 H = \begin{pmatrix} 3 & -4 \\ -4 & -3 \end{pmatrix}
 $$
 
-Karena $\operatorname{tr}(H) = 0$ dan $\det(H) = -9 - 16 = -25$, persamaan karakteristiknya adalah $E^2 - 25 = 0$, sehingga $E_- = -5$ meV dan $E_+ = +5$ meV (celah energi $\Delta E = 10$ meV).
-
-Untuk keadaan dasar $E_- = -5$ meV, $(H + 5I)c = 0$ memberi $8c_1 - 4c_2 = 0$ atau $c_2 = 2c_1$. Untuk keadaan tereksitasi $E_+ = +5$ meV, $(H - 5I)c = 0$ memberi $c_1 = -2c_2$. Setelah dinormalisasi:
+Dengan $\operatorname{tr}(H) = 0$ dan $\det(H) = -9 - 16 = -25$, persamaan karakteristiknya $E^2 - 25 = 0$ menghasilkan $E_- = -5$ meV dan $E_+ = +5$ meV ($\Delta E = 10$ meV). Menyelesaikan $(H - EI)c = 0$ dan menormalisasinya memberi:
 
 $$
 c_- = \frac{1}{\sqrt{5}}\begin{pmatrix} 1 \\ 2 \end{pmatrix}, \qquad
 c_+ = \frac{1}{\sqrt{5}}\begin{pmatrix} 2 \\ -1 \end{pmatrix}
 $$
 
-Pada keadaan dasar $c_-$, peluang elektron berada di situs 2 (yang berenergi lebih rendah $-3$ meV) mencapai $|2/\sqrt{5}|^2 = 4/5$ (80%), sedangkan di situs 1 hanya $1/5$ (20%).
+Pada keadaan dasar $c_-$, peluang menemukan elektron di situs 1 adalah $|1/\sqrt{5}|^2 = 1/5$ (20%) dan di situs 2 (yang berenergi lokal lebih rendah $-3$ meV) mencapai $|2/\sqrt{5}|^2 = 4/5$ (80%).
 
-### 4.2 Mode Normal Getaran Kisi
+### 4.2 Mode Normal Getaran Kisi (Fonon)
 
-Persamaan nilai eigen juga mengendalikan getaran kolektif atom pada padatan (fonon). Untuk dua atom bermassa $m$ yang dihubungkan pegas, persamaan gerak osilasi harmoniknya berbentuk:
+Struktur persamaan nilai eigen yang sama muncul pada getaran kolektif atom bermassa $m$ yang terikat pegas. Persamaan gerak harmonik $x(t) = u\cos(\omega t)$ tereduksi menjadi:
 
 $$
-D_{\text{din}} u = \omega^2 u
+D_{\mathrm{din}} u = \omega^2 u
 $$
 
-Nilai eigen $\lambda = \omega^2$ langsung menentukan **frekuensi mode normal** getaran, sedangkan vektor eigen $u$ memperlihatkan pola gerak kolektif atom (bergerak sefasa atau berlawanan fasa).
+Akar nilai eigennya langsung memberikan **frekuensi mode normal** $\omega$, sedangkan vektor eigen $u$ menggambarkan pola gerak kolektif atom (sefasa atau berlawanan fasa).
 
 ---
 
@@ -187,9 +192,9 @@ $$
 A = \begin{pmatrix} 4 & 2 \\ 1 & 3 \end{pmatrix}
 $$
 
-1. Tentukan persamaan karakteristik dan kedua nilai eigen $A$.
-2. Periksa bahwa $\lambda_1 + \lambda_2 = \operatorname{tr}(A)$ dan $\lambda_1 \lambda_2 = \det(A)$.
-3. Cari vektor eigen untuk masing-masing nilai eigen.
+1. Susun persamaan karakteristik dan tentukan kedua nilai eigen $\lambda_1, \lambda_2$.
+2. Verifikasi bahwa $\lambda_1 + \lambda_2 = \operatorname{tr}(A)$ dan $\lambda_1\lambda_2 = \det(A)$.
+3. Tentukan vektor eigen yang bersesuaian dengan masing-masing nilai eigen.
 
 ### Soal 2 — Diagonalisasi Ortogonal dan Pangkat Matriks
 
@@ -199,35 +204,35 @@ $$
 S = \begin{pmatrix} 5 & 2 \\ 2 & 2 \end{pmatrix}
 $$
 
-1. Tentukan seluruh nilai eigen dan vektor eigen ternormalisasi dari $S$, lalu periksa bahwa kedua vektor eigennya saling ortogonal.
-2. Susun matriks ortogonal $Q$ dan matriks diagonal $D$ sehingga $Q^T S Q = D$.
+1. Tentukan seluruh nilai eigen dan vektor eigen ternormalisasi dari $S$, lalu buktikan bahwa kedua vektor eigennya saling tegak lurus.
+2. Susun matriks ortogonal $Q$ dan matriks diagonal $D$ yang memenuhi $Q^T S Q = D$.
 3. Gunakan hubungan $S^3 = Q D^3 Q^T$ untuk menghitung $S^3$.
 
 ### Soal 3 — Mode Normal Getaran Dua Atom Terkopel
 
-Dua atom identik bermassa $m$ terikat pegas berdinding dengan konstanta $k$ dan saling dihubungkan pegas tengah berkonstanta $2k$, sehingga memenuhi persamaan nilai eigen getaran $D_{\text{din}} u = \lambda u$ (dengan $\lambda = m\omega^2/k$):
+Dua atom identik bermassa $m$ terikat pegas berdinding berkonstanta $k$ dan saling dihubungkan pegas tengah berkonstanta $2k$. Persamaan nilai eigen getarannya (dengan $\lambda = m\omega^2/k$) berbentuk $D_{\mathrm{din}} u = \lambda u$, dengan:
 
 $$
-D_{\text{din}} = \begin{pmatrix} 3 & -2 \\ -2 & 3 \end{pmatrix}
+D_{\mathrm{din}} = \begin{pmatrix} 3 & -2 \\ -2 & 3 \end{pmatrix}
 $$
 
 1. Hitung kedua nilai eigen $\lambda_1$ dan $\lambda_2$, lalu nyatakan dua frekuensi sudut normal $\omega_1$ dan $\omega_2$ dalam $\sqrt{k/m}$.
-2. Tentukan vektor eigen untuk masing-masing mode dan jelaskan arah gerak relatif kedua atom (sefasa atau berlawanan fasa) pada tiap mode tersebut.
+2. Tentukan vektor eigen untuk masing-masing mode dan jelaskan pola gerak relatif kedua atom (sefasa atau berlawanan fasa) pada tiap mode tersebut.
 
-### Soal 4 — Persamaan Schrödinger Matriks pada Spin-$1/2$ dan Titik Kuantum Ganda
+### Soal 4 — Persamaan Schrödinger Matriks: Spin-$1/2$ dan Titik Kuantum Ganda
 
-1. Sebuah elektron spin-$1/2$ di dalam medan magnet miring bersudut $\theta$ memiliki matriks Hamiltonian:
+**(a)** Sebuah elektron spin-$1/2$ dalam medan magnet miring bersudut $\theta$ memiliki matriks Hamiltonian:
 
 $$
-H_{\text{spin}} = \mu B \begin{pmatrix} \cos\theta & \sin\theta \\ \sin\theta & -\cos\theta \end{pmatrix}
+H_{\mathrm{spin}} = \mu B \begin{pmatrix} \cos\theta & \sin\theta \\ \sin\theta & -\cos\theta \end{pmatrix}
 $$
 
-Selesaikan $\det(H_{\text{spin}} - E I) = 0$ untuk membuktikan bahwa kedua tingkat energinya adalah $E = \pm \mu B$, tidak bergantung pada sudut $\theta$.
+Selesaikan $\det(H_{\mathrm{spin}} - E I) = 0$ untuk membuktikan bahwa kedua tingkat energinya adalah $E = \pm\mu B$, tidak bergantung pada sudut $\theta$.
 
-2. Suatu titik kuantum ganda asimetris memiliki matriks Hamiltonian (dalam satuan meV):
+**(b)** Suatu titik kuantum ganda asimetris memiliki matriks Hamiltonian (dalam satuan meV):
 
 $$
 H = \begin{pmatrix} 5 & -12 \\ -12 & -5 \end{pmatrix}
 $$
 
-Tentukan energi keadaan dasar $E_-$ dan keadaan tereksitasi $E_+$, cari vektor eigen ternormalisasi $c_-$ dan $c_+$, lalu hitung peluang menemukan elektron di situs 1 saat sistem berada pada keadaan dasar.
+Tentukan energi keadaan dasar $E_-$ dan tereksitasi $E_+$, cari vektor eigen ternormalisasi $c_-$ dan $c_+$, lalu hitung peluang menemukan elektron di situs 1 ketika sistem berada pada keadaan dasar.
